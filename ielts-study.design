@@ -1,0 +1,507 @@
+{
+  "data": [
+    {
+      "id": "page-home",
+      "title": "学习仪表盘",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1756166400000,
+      "canvasData": {
+        "x": 0,
+        "y": 0,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 375,
+          "sourceHash": "fnv1a-6fe818d3",
+          "measuredAt": 1785397889827
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/home.html",
+        "interactions": [
+          {
+            "domId": "module-listening",
+            "eventType": "click",
+            "targetPageId": "page-listening",
+            "type": "page"
+          },
+          {
+            "domId": "module-reading",
+            "eventType": "click",
+            "targetPageId": "page-reading",
+            "type": "page"
+          },
+          {
+            "domId": "module-writing",
+            "eventType": "click",
+            "targetPageId": "page-writing",
+            "type": "page"
+          },
+          {
+            "domId": "module-speaking",
+            "eventType": "click",
+            "targetPageId": "page-speaking",
+            "type": "page"
+          },
+          {
+            "domId": "module-vocab",
+            "eventType": "click",
+            "targetPageId": "page-vocab",
+            "type": "page"
+          },
+          {
+            "domId": "module-progress",
+            "eventType": "click",
+            "targetPageId": "page-progress",
+            "type": "page"
+          },
+          {
+            "domId": "nav-home",
+            "eventType": "click",
+            "targetPageId": "page-home",
+            "type": "page"
+          },
+          {
+            "domId": "nav-listening",
+            "eventType": "click",
+            "targetPageId": "page-listening",
+            "type": "page"
+          },
+          {
+            "domId": "nav-reading",
+            "eventType": "click",
+            "targetPageId": "page-reading",
+            "type": "page"
+          },
+          {
+            "domId": "nav-writing",
+            "eventType": "click",
+            "targetPageId": "page-writing",
+            "type": "page"
+          },
+          {
+            "domId": "nav-speaking",
+            "eventType": "click",
+            "targetPageId": "page-speaking",
+            "type": "page"
+          },
+          {
+            "domId": "nav-vocab",
+            "eventType": "click",
+            "targetPageId": "page-vocab",
+            "type": "page"
+          },
+          {
+            "domId": "nav-progress",
+            "eventType": "click",
+            "targetPageId": "page-progress",
+            "type": "page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-listening",
+      "title": "听力训练",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1756166400000,
+      "canvasData": {
+        "x": 0,
+        "y": 520,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 375,
+          "sourceHash": "fnv1a-1c5f5abc",
+          "measuredAt": 1785397889827
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/listening.html",
+        "interactions": [
+          {
+            "domId": "nav-home",
+            "eventType": "click",
+            "targetPageId": "page-home",
+            "type": "page"
+          },
+          {
+            "domId": "nav-listening",
+            "eventType": "click",
+            "targetPageId": "page-listening",
+            "type": "page"
+          },
+          {
+            "domId": "nav-reading",
+            "eventType": "click",
+            "targetPageId": "page-reading",
+            "type": "page"
+          },
+          {
+            "domId": "nav-writing",
+            "eventType": "click",
+            "targetPageId": "page-writing",
+            "type": "page"
+          },
+          {
+            "domId": "nav-speaking",
+            "eventType": "click",
+            "targetPageId": "page-speaking",
+            "type": "page"
+          },
+          {
+            "domId": "nav-vocab",
+            "eventType": "click",
+            "targetPageId": "page-vocab",
+            "type": "page"
+          },
+          {
+            "domId": "nav-progress",
+            "eventType": "click",
+            "targetPageId": "page-progress",
+            "type": "page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-reading",
+      "title": "阅读训练",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1756166400000,
+      "canvasData": {
+        "x": 0,
+        "y": 1040,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 375,
+          "sourceHash": "fnv1a-c2ba2bde",
+          "measuredAt": 1785397889827
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/reading.html",
+        "interactions": [
+          {
+            "domId": "nav-home",
+            "eventType": "click",
+            "targetPageId": "page-home",
+            "type": "page"
+          },
+          {
+            "domId": "nav-listening",
+            "eventType": "click",
+            "targetPageId": "page-listening",
+            "type": "page"
+          },
+          {
+            "domId": "nav-reading",
+            "eventType": "click",
+            "targetPageId": "page-reading",
+            "type": "page"
+          },
+          {
+            "domId": "nav-writing",
+            "eventType": "click",
+            "targetPageId": "page-writing",
+            "type": "page"
+          },
+          {
+            "domId": "nav-speaking",
+            "eventType": "click",
+            "targetPageId": "page-speaking",
+            "type": "page"
+          },
+          {
+            "domId": "nav-vocab",
+            "eventType": "click",
+            "targetPageId": "page-vocab",
+            "type": "page"
+          },
+          {
+            "domId": "nav-progress",
+            "eventType": "click",
+            "targetPageId": "page-progress",
+            "type": "page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-writing",
+      "title": "写作训练",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1756166400000,
+      "canvasData": {
+        "x": 0,
+        "y": 1560,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 375,
+          "sourceHash": "fnv1a-2f9a6341",
+          "measuredAt": 1785397889827
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/writing.html",
+        "interactions": [
+          {
+            "domId": "nav-home",
+            "eventType": "click",
+            "targetPageId": "page-home",
+            "type": "page"
+          },
+          {
+            "domId": "nav-listening",
+            "eventType": "click",
+            "targetPageId": "page-listening",
+            "type": "page"
+          },
+          {
+            "domId": "nav-reading",
+            "eventType": "click",
+            "targetPageId": "page-reading",
+            "type": "page"
+          },
+          {
+            "domId": "nav-writing",
+            "eventType": "click",
+            "targetPageId": "page-writing",
+            "type": "page"
+          },
+          {
+            "domId": "nav-speaking",
+            "eventType": "click",
+            "targetPageId": "page-speaking",
+            "type": "page"
+          },
+          {
+            "domId": "nav-vocab",
+            "eventType": "click",
+            "targetPageId": "page-vocab",
+            "type": "page"
+          },
+          {
+            "domId": "nav-progress",
+            "eventType": "click",
+            "targetPageId": "page-progress",
+            "type": "page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-speaking",
+      "title": "口语训练",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1756166400000,
+      "canvasData": {
+        "x": 0,
+        "y": 2080,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 375,
+          "sourceHash": "fnv1a-d49815cb",
+          "measuredAt": 1785397889827
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/speaking.html",
+        "interactions": [
+          {
+            "domId": "nav-home",
+            "eventType": "click",
+            "targetPageId": "page-home",
+            "type": "page"
+          },
+          {
+            "domId": "nav-listening",
+            "eventType": "click",
+            "targetPageId": "page-listening",
+            "type": "page"
+          },
+          {
+            "domId": "nav-reading",
+            "eventType": "click",
+            "targetPageId": "page-reading",
+            "type": "page"
+          },
+          {
+            "domId": "nav-writing",
+            "eventType": "click",
+            "targetPageId": "page-writing",
+            "type": "page"
+          },
+          {
+            "domId": "nav-speaking",
+            "eventType": "click",
+            "targetPageId": "page-speaking",
+            "type": "page"
+          },
+          {
+            "domId": "nav-vocab",
+            "eventType": "click",
+            "targetPageId": "page-vocab",
+            "type": "page"
+          },
+          {
+            "domId": "nav-progress",
+            "eventType": "click",
+            "targetPageId": "page-progress",
+            "type": "page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-vocab",
+      "title": "词汇积累",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1756166400000,
+      "canvasData": {
+        "x": 0,
+        "y": 2600,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 375,
+          "sourceHash": "fnv1a-6b5847a8",
+          "measuredAt": 1785397889827
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/vocab.html",
+        "interactions": [
+          {
+            "domId": "nav-home",
+            "eventType": "click",
+            "targetPageId": "page-home",
+            "type": "page"
+          },
+          {
+            "domId": "nav-listening",
+            "eventType": "click",
+            "targetPageId": "page-listening",
+            "type": "page"
+          },
+          {
+            "domId": "nav-reading",
+            "eventType": "click",
+            "targetPageId": "page-reading",
+            "type": "page"
+          },
+          {
+            "domId": "nav-writing",
+            "eventType": "click",
+            "targetPageId": "page-writing",
+            "type": "page"
+          },
+          {
+            "domId": "nav-speaking",
+            "eventType": "click",
+            "targetPageId": "page-speaking",
+            "type": "page"
+          },
+          {
+            "domId": "nav-vocab",
+            "eventType": "click",
+            "targetPageId": "page-vocab",
+            "type": "page"
+          },
+          {
+            "domId": "nav-progress",
+            "eventType": "click",
+            "targetPageId": "page-progress",
+            "type": "page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-progress",
+      "title": "学习进度",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1756166400000,
+      "canvasData": {
+        "x": 0,
+        "y": 3120,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 375,
+          "sourceHash": "fnv1a-73c928ff",
+          "measuredAt": 1785397889827
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/progress.html",
+        "interactions": [
+          {
+            "domId": "nav-home",
+            "eventType": "click",
+            "targetPageId": "page-home",
+            "type": "page"
+          },
+          {
+            "domId": "nav-listening",
+            "eventType": "click",
+            "targetPageId": "page-listening",
+            "type": "page"
+          },
+          {
+            "domId": "nav-reading",
+            "eventType": "click",
+            "targetPageId": "page-reading",
+            "type": "page"
+          },
+          {
+            "domId": "nav-writing",
+            "eventType": "click",
+            "targetPageId": "page-writing",
+            "type": "page"
+          },
+          {
+            "domId": "nav-speaking",
+            "eventType": "click",
+            "targetPageId": "page-speaking",
+            "type": "page"
+          },
+          {
+            "domId": "nav-vocab",
+            "eventType": "click",
+            "targetPageId": "page-vocab",
+            "type": "page"
+          },
+          {
+            "domId": "nav-progress",
+            "eventType": "click",
+            "targetPageId": "page-progress",
+            "type": "page"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": false,
+    "deviceType": "mobile",
+    "projectName": "雅思学习助手"
+  }
+}

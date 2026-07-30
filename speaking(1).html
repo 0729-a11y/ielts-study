@@ -1,0 +1,376 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untitled</title>
+    <style id="theme-vars">
+/* ========== IELTS Study App - Design Tokens ========== */
+:root {
+  /* 背景色系 - 柔紫调 */
+  --ielts-background: #F5F0FF;
+  --ielts-foreground: #3D2C5C;
+  --ielts-card: #FFFFFF;
+  --ielts-card-foreground: #3D2C5C;
+  --ielts-popover: #FFFFFF;
+  --ielts-popover-foreground: #3D2C5C;
+  --ielts-muted: #EDE5FF;
+  --ielts-muted-foreground: #8A7A9A;
+  --ielts-border: #E0D4F0;
+  --ielts-input: #EDE5FF;
+  --ielts-ring: #7C5CFC;
+  --ielts-primary: #7C5CFC;
+  --ielts-primary-foreground: #FFFFFF;
+  --ielts-radius-sm: 6px;
+  --ielts-radius-md: 14px;
+  --ielts-radius-lg: 20px;
+
+  /* 模块色 */
+  --c-home: #7C5CFC;
+  --c-listening: #00B894;
+  --c-reading: #0984E3;
+  --c-writing: #FD79A8;
+  --c-speaking: #FDCB6E;
+  --c-vocab: #A29BFE;
+  --c-progress: #00CEC9;
+
+  /* 状态色 */
+  --state-success: #B8E0D2;
+  --state-warning: #FFE0B5;
+  --state-error: #FFB3BA;
+  --state-info: #C5D8F0;
+
+  /* 文本色阶 */
+  --ink: #3D2C5C;
+  --ink-2: #8A7A9A;
+  --ink-3: #C0B0C8;
+  --surface: #FFFFFF;
+  --surface-2: #EDE5FF;
+  --bg: #F5F0FF;
+  --line: #E0D4F0;
+  --brand: #7C5CFC;
+  --brand-soft: #E8DEFF;
+  --brand-ink: #FFFFFF;
+  --r-sm: 6px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+  --shadow-1: 0 2px 8px rgba(124, 92, 252, .06), 0 1px 3px rgba(61, 44, 92, .04);
+  --shadow-2: 0 8px 24px -6px rgba(124, 92, 252, .15);
+  --font-sans: "Inter", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  --font-serif: "Noto Serif SC", serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--ink);min-height:100vh}
+.card{background:var(--surface);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow-1);margin-bottom:12px}
+.card-title{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.badge{display:inline-block;padding:2px 8px;border-radius:var(--r-pill);font-size:11px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 20px;border-radius:var(--r-md);font-size:14px;font-weight:500;border:none;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--brand);color:var(--brand-ink)}
+.btn-outline{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn-sm{padding:6px 14px;font-size:12px}
+.btn-block{width:100%}
+.progress-bar{height:8px;background:var(--surface-2);border-radius:var(--r-pill);overflow:hidden}
+.progress-fill{height:100%;border-radius:var(--r-pill);transition:width .3s ease}
+.section-title{font-size:15px;font-weight:600;color:var(--ink);margin:16px 0 8px}
+.empty-state{text-align:center;padding:32px 16px;color:var(--ink-3);font-size:14px}
+.page-wrap{max-width:480px;margin:0 auto;padding:16px;padding-bottom:80px}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;height:64px;padding:0}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;font-size:10px;color:var(--ink-3);cursor:pointer;border-radius:var(--r-md)}
+.nav-item[data-active="true"]{color:var(--brand)}
+.nav-item[data-active="true"] .nav-icon-bg{background:var(--brand);color:#fff}
+.nav-icon-bg{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface-2);transition:all .2s}
+.nav-item svg{width:16px;height:16px}
+.nav-item span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+input,textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--r-md);font-size:14px;font-family:var(--font-sans);background:var(--surface);color:var(--ink);outline:none}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--ielts-background);
+    --color-foreground: var(--ielts-foreground);
+    --color-card: var(--ielts-card);
+    --color-card-foreground: var(--ielts-card-foreground);
+    --color-popover: var(--ielts-popover);
+    --color-popover-foreground: var(--ielts-popover-foreground);
+    --color-primary: var(--ielts-primary);
+    --color-primary-foreground: var(--ielts-primary-foreground);
+    --color-muted: var(--ielts-muted);
+    --color-muted-foreground: var(--ielts-muted-foreground);
+    --color-border: var(--ielts-border);
+    --color-input: var(--ielts-input);
+    --color-ring: var(--ielts-ring);
+    --radius-sm: var(--ielts-radius-sm);
+    --radius-md: var(--ielts-radius-md);
+    --radius-lg: var(--ielts-radius-lg);
+  }
+  @layer base {
+    body { background: var(--ielts-background); color: var(--ielts-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--ielts-background); }
+      .text-background { color: var(--ielts-background); }
+      .border-background { border-color: var(--ielts-background); }
+      .ring-background { --tw-ring-color: var(--ielts-background); }
+      .bg-foreground { background-color: var(--ielts-foreground); }
+      .text-foreground { color: var(--ielts-foreground); }
+      .border-foreground { border-color: var(--ielts-foreground); }
+      .ring-foreground { --tw-ring-color: var(--ielts-foreground); }
+      .bg-card { background-color: var(--ielts-card); }
+      .text-card { color: var(--ielts-card); }
+      .border-card { border-color: var(--ielts-card); }
+      .ring-card { --tw-ring-color: var(--ielts-card); }
+      .bg-card-foreground { background-color: var(--ielts-card-foreground); }
+      .text-card-foreground { color: var(--ielts-card-foreground); }
+      .border-card-foreground { border-color: var(--ielts-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--ielts-card-foreground); }
+      .bg-popover { background-color: var(--ielts-popover); }
+      .text-popover { color: var(--ielts-popover); }
+      .border-popover { border-color: var(--ielts-popover); }
+      .ring-popover { --tw-ring-color: var(--ielts-popover); }
+      .bg-popover-foreground { background-color: var(--ielts-popover-foreground); }
+      .text-popover-foreground { color: var(--ielts-popover-foreground); }
+      .border-popover-foreground { border-color: var(--ielts-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--ielts-popover-foreground); }
+      .bg-primary { background-color: var(--ielts-primary); }
+      .text-primary { color: var(--ielts-primary); }
+      .border-primary { border-color: var(--ielts-primary); }
+      .ring-primary { --tw-ring-color: var(--ielts-primary); }
+      .bg-primary-foreground { background-color: var(--ielts-primary-foreground); }
+      .text-primary-foreground { color: var(--ielts-primary-foreground); }
+      .border-primary-foreground { border-color: var(--ielts-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--ielts-primary-foreground); }
+      .bg-muted { background-color: var(--ielts-muted); }
+      .text-muted { color: var(--ielts-muted); }
+      .border-muted { border-color: var(--ielts-muted); }
+      .ring-muted { --tw-ring-color: var(--ielts-muted); }
+      .bg-muted-foreground { background-color: var(--ielts-muted-foreground); }
+      .text-muted-foreground { color: var(--ielts-muted-foreground); }
+      .border-muted-foreground { border-color: var(--ielts-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--ielts-muted-foreground); }
+      .bg-border { background-color: var(--ielts-border); }
+      .text-border { color: var(--ielts-border); }
+      .border-border { border-color: var(--ielts-border); }
+      .ring-border { --tw-ring-color: var(--ielts-border); }
+      .bg-input { background-color: var(--ielts-input); }
+      .text-input { color: var(--ielts-input); }
+      .border-input { border-color: var(--ielts-input); }
+      .ring-input { --tw-ring-color: var(--ielts-input); }
+      .bg-ring { background-color: var(--ielts-ring); }
+      .text-ring { color: var(--ielts-ring); }
+      .border-ring { border-color: var(--ielts-ring); }
+      .ring-ring { --tw-ring-color: var(--ielts-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+  <!-- Header -->
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+    <div style="width:44px;height:44px;border-radius:12px;background:rgba(253,203,110,.2);display:flex;align-items:center;justify-content:center"><span style="font-size:24px">🎤</span></div>
+    <div>
+      <div style="font-size:20px;font-weight:700;color:var(--ink)">口语训练</div>
+      <div style="font-size:12px;color:var(--ink-2)">今日完成 0/4 任务</div>
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font-size:13px;font-weight:600;color:var(--ink)">今日进度</span>
+      <span style="font-size:14px;font-weight:700;color:#E0A832">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:0%;background:var(--c-speaking)"></div></div>
+  </div>
+
+  <!-- Today's Tasks -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+      <div class="card-title" style="margin-bottom:0">今日任务</div>
+      <span class="badge" style="background:rgba(253,203,110,.2);color:#8A6A20">0/4 完成</span>
+    </div>
+    <div class="task-item">
+      <div class="checkbox"></div>
+      <span style="font-size:14px;color:var(--ink-2)">Part 1 练习</span>
+    </div>
+    <div class="task-item">
+      <div class="checkbox"></div>
+      <span style="font-size:14px;color:var(--ink-2)">Part 2 话题卡练习</span>
+    </div>
+    <div class="task-item">
+      <div class="checkbox"></div>
+      <span style="font-size:14px;color:var(--ink-2)">Part 3 深度讨论</span>
+    </div>
+    <div class="task-item">
+      <div class="checkbox"></div>
+      <span style="font-size:14px;color:var(--ink-2)">录音回听</span>
+    </div>
+  </div>
+
+  <!-- Part 1 Topics -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div class="card-title" style="margin-bottom:0">Part 1 常考话题</div>
+      <span class="badge" style="background:rgba(253,203,110,.2);color:#8A6A20">4个</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+      <div style="background:var(--surface-2);border-radius:var(--r-md);padding:10px;display:flex;align-items:center;gap:8px">
+        <i data-lucide="map-pin" style="width:16px;height:16px;color:var(--c-speaking)"></i>
+        <span style="font-size:13px;font-weight:500;color:var(--ink)">Hometown</span>
+      </div>
+      <div style="background:var(--surface-2);border-radius:var(--r-md);padding:10px;display:flex;align-items:center;gap:8px">
+        <i data-lucide="briefcase" style="width:16px;height:16px;color:var(--c-speaking)"></i>
+        <span style="font-size:13px;font-weight:500;color:var(--ink)">Study/Work</span>
+      </div>
+      <div style="background:var(--surface-2);border-radius:var(--r-md);padding:10px;display:flex;align-items:center;gap:8px">
+        <i data-lucide="heart" style="width:16px;height:16px;color:var(--c-speaking)"></i>
+        <span style="font-size:13px;font-weight:500;color:var(--ink)">Hobbies</span>
+      </div>
+      <div style="background:var(--surface-2);border-radius:var(--r-md);padding:10px;display:flex;align-items:center;gap:8px">
+        <i data-lucide="cloud-sun" style="width:16px;height:16px;color:var(--c-speaking)"></i>
+        <span style="font-size:13px;font-weight:500;color:var(--ink)">Weather</span>
+      </div>
+    </div>
+    <div style="background:rgba(253,203,110,.1);border-radius:var(--r-sm);padding:10px;display:flex;align-items:flex-start;gap:8px">
+      <i data-lucide="message-circle" style="width:16px;height:16px;color:#E0A832;flex-shrink:0;margin-top:1px"></i>
+      <div>
+        <div style="font-size:11px;color:var(--ink-2);margin-bottom:2px">示例问题</div>
+        <div style="font-size:13px;color:var(--ink);font-weight:500">Where is your hometown?</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Part 2 Cue Card -->
+  <div class="card" style="background:linear-gradient(135deg,rgba(253,203,110,.1),rgba(253,121,168,.05));border:1.5px solid rgba(253,203,110,.3)">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+      <i data-lucide="credit-card" style="width:18px;height:18px;color:#E0A832"></i>
+      <span style="font-size:14px;font-weight:600;color:var(--ink)">Part 2 话题卡</span>
+      <span class="badge" style="background:var(--c-speaking);color:#fff;margin-left:auto">2分钟</span>
+    </div>
+    <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">Describe a person who has influenced you.</div>
+    <div style="font-size:12px;color:var(--ink-2);margin-bottom:4px">You should say:</div>
+    <ul style="list-style:none;font-size:13px;color:var(--ink-2);line-height:1.8;padding-left:4px">
+      <li>• who this person is</li>
+      <li>• how you know them</li>
+      <li>• what they are like</li>
+      <li>• and explain why they influenced you</li>
+    </ul>
+  </div>
+
+  <!-- Recording -->
+  <div class="card" style="text-align:center">
+    <div class="card-title">录音练习</div>
+    <div style="font-size:32px;font-weight:700;color:var(--ink);font-family:'Inter',monospace;letter-spacing:2px;margin:8px 0 12px">00:00</div>
+    <!-- Waveform -->
+    <div style="display:flex;align-items:center;justify-content:center;height:48px;margin-bottom:16px;gap:1px">
+      <span class="wave-bar" style="height:12px"></span>
+      <span class="wave-bar" style="height:24px"></span>
+      <span class="wave-bar" style="height:18px"></span>
+      <span class="wave-bar" style="height:36px"></span>
+      <span class="wave-bar" style="height:28px"></span>
+      <span class="wave-bar" style="height:40px"></span>
+      <span class="wave-bar" style="height:20px"></span>
+      <span class="wave-bar" style="height:32px"></span>
+      <span class="wave-bar" style="height:16px"></span>
+      <span class="wave-bar" style="height:28px"></span>
+      <span class="wave-bar" style="height:44px"></span>
+      <span class="wave-bar" style="height:22px"></span>
+      <span class="wave-bar" style="height:14px"></span>
+      <span class="wave-bar" style="height:30px"></span>
+      <span class="wave-bar" style="height:38px"></span>
+      <span class="wave-bar" style="height:18px"></span>
+      <span class="wave-bar" style="height:26px"></span>
+      <span class="wave-bar" style="height:12px"></span>
+      <span class="wave-bar" style="height:34px"></span>
+      <span class="wave-bar" style="height:20px"></span>
+      <span class="wave-bar" style="height:28px"></span>
+      <span class="wave-bar" style="height:16px"></span>
+      <span class="wave-bar" style="height:40px"></span>
+      <span class="wave-bar" style="height:24px"></span>
+      <span class="wave-bar" style="height:10px"></span>
+    </div>
+    <!-- Record Button -->
+    <div style="display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:var(--c-speaking);box-shadow:0 4px 16px rgba(253,203,110,.4);cursor:pointer">
+      <div style="width:24px;height:24px;border-radius:6px;background:#fff"></div>
+    </div>
+    <div style="font-size:12px;color:var(--ink-2);margin-top:10px">点击开始录音</div>
+  </div>
+
+  <!-- Tips -->
+  <div class="card" style="background:linear-gradient(135deg,rgba(253,203,110,.08),rgba(253,121,168,.04));border:1px solid rgba(253,203,110,.2)">
+    <div style="display:flex;align-items:flex-start;gap:10px">
+      <span style="font-size:20px">📝</span>
+      <div>
+        <div style="font-size:14px;font-weight:600;color:#E0A832;margin-bottom:6px">口语技巧</div>
+        <div style="font-size:13px;color:var(--ink);line-height:1.7">
+          • 扩展答案用原因+例子<br>
+          • 注意流利度而非完美语法<br>
+          • 使用连接词使表达连贯
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom-nav" data-mobile-nav="global" style="height:64px">
+  <a class="nav-item" id="nav-home" data-dom-id="nav-home" data-nav-key="home"><div class="nav-icon-bg"><i data-lucide="home"></i></div><span class="whitespace-nowrap truncate">首页</span></a>
+  <a class="nav-item" id="nav-listening" data-dom-id="nav-listening" data-nav-key="listening"><div class="nav-icon-bg"><i data-lucide="headphones"></i></div><span class="whitespace-nowrap truncate">听力</span></a>
+  <a class="nav-item" id="nav-reading" data-dom-id="nav-reading" data-nav-key="reading"><div class="nav-icon-bg"><i data-lucide="book-open"></i></div><span class="whitespace-nowrap truncate">阅读</span></a>
+  <a class="nav-item" id="nav-writing" data-dom-id="nav-writing" data-nav-key="writing"><div class="nav-icon-bg"><i data-lucide="pen-tool"></i></div><span class="whitespace-nowrap truncate">写作</span></a>
+  <a class="nav-item" data-active="true" id="nav-speaking" data-dom-id="nav-speaking" data-nav-key="speaking"><div class="nav-icon-bg" style="background:var(--c-speaking);color:#fff"><i data-lucide="mic"></i></div><span class="whitespace-nowrap truncate">口语</span></a>
+  <a class="nav-item" id="nav-vocab" data-dom-id="nav-vocab" data-nav-key="vocab"><div class="nav-icon-bg"><i data-lucide="layers"></i></div><span class="whitespace-nowrap truncate">词汇</span></a>
+  <a class="nav-item" id="nav-progress" data-dom-id="nav-progress" data-nav-key="progress"><div class="nav-icon-bg"><i data-lucide="trending-up"></i></div><span class="whitespace-nowrap truncate">进度</span></a>
+</nav>
+<script>lucide.createIcons()</script>
+
+    <style>
+:root{--bg:#F5F0FF;--surface:#FFFFFF;--surface-2:#EDE5FF;--ink:#3D2C5C;--ink-2:#8A7A9A;--ink-3:#C0B0C8;--line:#E0D4F0;--border:#E0D4F0;--brand:#7C5CFC;--brand-soft:#E8DEFF;--brand-ink:#FFFFFF;--state-success:#B8E0D2;--state-warning:#FFE0B5;--state-error:#FFB3BA;--state-info:#C5D8F0;--c-home:#7C5CFC;--c-listening:#00B894;--c-reading:#0984E3;--c-writing:#FD79A8;--c-speaking:#FDCB6E;--c-vocab:#A29BFE;--c-progress:#00CEC9;--r-sm:6px;--r-md:14px;--r-lg:20px;--r-pill:999px;--shadow-1:0 2px 8px rgba(124,92,252,.06),0 1px 3px rgba(61,44,92,.04);--shadow-2:0 8px 24px -6px rgba(124,92,252,.15);--font-sans:"Inter","Noto Sans SC","PingFang SC",system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--ink);min-height:100vh}
+.card{background:var(--surface);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow-1);margin-bottom:12px}
+.card-title{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.badge{display:inline-block;padding:2px 8px;border-radius:var(--r-pill);font-size:11px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 20px;border-radius:var(--r-md);font-size:14px;font-weight:500;border:none;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--brand);color:var(--brand-ink)}
+.btn-outline{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn-sm{padding:6px 14px;font-size:12px}
+.btn-block{width:100%}
+.progress-bar{height:8px;background:var(--surface-2);border-radius:var(--r-pill);overflow:hidden}
+.progress-fill{height:100%;border-radius:var(--r-pill);transition:width .3s ease}
+.section-title{font-size:15px;font-weight:600;color:var(--ink);margin:16px 0 8px}
+.page-wrap{max-width:480px;margin:0 auto;padding:16px;padding-bottom:80px}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0;safe-area-inset-bottom:env(safe-area-inset-bottom)}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;font-size:10px;color:var(--ink-3);cursor:pointer;border-radius:var(--r-md)}
+.nav-item[data-active="true"]{color:var(--brand)}
+.nav-item[data-active="true"] .nav-icon-bg{background:var(--brand);color:#fff}
+.nav-icon-bg{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface-2);transition:all .2s}
+.nav-item svg{width:16px;height:16px}
+.task-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.task-item:last-child{border-bottom:none}
+.checkbox{width:20px;height:20px;border-radius:6px;border:2px solid var(--c-speaking);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wave-bar{display:inline-block;width:3px;background:var(--c-speaking);border-radius:2px;margin:0 1px}
+</style>
+</body>
+</html>

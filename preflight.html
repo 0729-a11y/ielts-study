@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preflight</title>
+    <style id="theme-vars">
+/* ========== IELTS Study App - Design Tokens ========== */
+:root {
+  /* 背景色系 - 柔紫调 */
+  --ielts-background: #F5F0FF;
+  --ielts-foreground: #3D2C5C;
+  --ielts-card: #FFFFFF;
+  --ielts-card-foreground: #3D2C5C;
+  --ielts-popover: #FFFFFF;
+  --ielts-popover-foreground: #3D2C5C;
+  --ielts-muted: #EDE5FF;
+  --ielts-muted-foreground: #8A7A9A;
+  --ielts-border: #E0D4F0;
+  --ielts-input: #EDE5FF;
+  --ielts-ring: #7C5CFC;
+  --ielts-primary: #7C5CFC;
+  --ielts-primary-foreground: #FFFFFF;
+  --ielts-radius-sm: 6px;
+  --ielts-radius-md: 14px;
+  --ielts-radius-lg: 20px;
+
+  /* 模块色 */
+  --c-home: #7C5CFC;
+  --c-listening: #00B894;
+  --c-reading: #0984E3;
+  --c-writing: #FD79A8;
+  --c-speaking: #FDCB6E;
+  --c-vocab: #A29BFE;
+  --c-progress: #00CEC9;
+
+  /* 状态色 */
+  --state-success: #B8E0D2;
+  --state-warning: #FFE0B5;
+  --state-error: #FFB3BA;
+  --state-info: #C5D8F0;
+
+  /* 文本色阶 */
+  --ink: #3D2C5C;
+  --ink-2: #8A7A9A;
+  --ink-3: #C0B0C8;
+  --surface: #FFFFFF;
+  --surface-2: #EDE5FF;
+  --bg: #F5F0FF;
+  --line: #E0D4F0;
+  --brand: #7C5CFC;
+  --brand-soft: #E8DEFF;
+  --brand-ink: #FFFFFF;
+  --r-sm: 6px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+  --shadow-1: 0 2px 8px rgba(124, 92, 252, .06), 0 1px 3px rgba(61, 44, 92, .04);
+  --shadow-2: 0 8px 24px -6px rgba(124, 92, 252, .15);
+  --font-sans: "Inter", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  --font-serif: "Noto Serif SC", serif;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--ielts-background);
+    --color-foreground: var(--ielts-foreground);
+    --color-card: var(--ielts-card);
+    --color-card-foreground: var(--ielts-card-foreground);
+    --color-popover: var(--ielts-popover);
+    --color-popover-foreground: var(--ielts-popover-foreground);
+    --color-primary: var(--ielts-primary);
+    --color-primary-foreground: var(--ielts-primary-foreground);
+    --color-muted: var(--ielts-muted);
+    --color-muted-foreground: var(--ielts-muted-foreground);
+    --color-border: var(--ielts-border);
+    --color-input: var(--ielts-input);
+    --color-ring: var(--ielts-ring);
+    --radius-sm: var(--ielts-radius-sm);
+    --radius-md: var(--ielts-radius-md);
+    --radius-lg: var(--ielts-radius-lg);
+  }
+  @layer base {
+    body { background: var(--ielts-background); color: var(--ielts-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--ielts-background); }
+      .text-background { color: var(--ielts-background); }
+      .border-background { border-color: var(--ielts-background); }
+      .ring-background { --tw-ring-color: var(--ielts-background); }
+      .bg-foreground { background-color: var(--ielts-foreground); }
+      .text-foreground { color: var(--ielts-foreground); }
+      .border-foreground { border-color: var(--ielts-foreground); }
+      .ring-foreground { --tw-ring-color: var(--ielts-foreground); }
+      .bg-card { background-color: var(--ielts-card); }
+      .text-card { color: var(--ielts-card); }
+      .border-card { border-color: var(--ielts-card); }
+      .ring-card { --tw-ring-color: var(--ielts-card); }
+      .bg-card-foreground { background-color: var(--ielts-card-foreground); }
+      .text-card-foreground { color: var(--ielts-card-foreground); }
+      .border-card-foreground { border-color: var(--ielts-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--ielts-card-foreground); }
+      .bg-popover { background-color: var(--ielts-popover); }
+      .text-popover { color: var(--ielts-popover); }
+      .border-popover { border-color: var(--ielts-popover); }
+      .ring-popover { --tw-ring-color: var(--ielts-popover); }
+      .bg-popover-foreground { background-color: var(--ielts-popover-foreground); }
+      .text-popover-foreground { color: var(--ielts-popover-foreground); }
+      .border-popover-foreground { border-color: var(--ielts-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--ielts-popover-foreground); }
+      .bg-primary { background-color: var(--ielts-primary); }
+      .text-primary { color: var(--ielts-primary); }
+      .border-primary { border-color: var(--ielts-primary); }
+      .ring-primary { --tw-ring-color: var(--ielts-primary); }
+      .bg-primary-foreground { background-color: var(--ielts-primary-foreground); }
+      .text-primary-foreground { color: var(--ielts-primary-foreground); }
+      .border-primary-foreground { border-color: var(--ielts-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--ielts-primary-foreground); }
+      .bg-muted { background-color: var(--ielts-muted); }
+      .text-muted { color: var(--ielts-muted); }
+      .border-muted { border-color: var(--ielts-muted); }
+      .ring-muted { --tw-ring-color: var(--ielts-muted); }
+      .bg-muted-foreground { background-color: var(--ielts-muted-foreground); }
+      .text-muted-foreground { color: var(--ielts-muted-foreground); }
+      .border-muted-foreground { border-color: var(--ielts-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--ielts-muted-foreground); }
+      .bg-border { background-color: var(--ielts-border); }
+      .text-border { color: var(--ielts-border); }
+      .border-border { border-color: var(--ielts-border); }
+      .ring-border { --tw-ring-color: var(--ielts-border); }
+      .bg-input { background-color: var(--ielts-input); }
+      .text-input { color: var(--ielts-input); }
+      .border-input { border-color: var(--ielts-input); }
+      .ring-input { --tw-ring-color: var(--ielts-input); }
+      .bg-ring { background-color: var(--ielts-ring); }
+      .text-ring { color: var(--ielts-ring); }
+      .border-ring { border-color: var(--ielts-ring); }
+      .ring-ring { --tw-ring-color: var(--ielts-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main>
+    </main>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,653 @@
+{
+  "project": {
+    "resolvedLane": "free_exploration",
+    "selectedIntentWorkflowRead": true,
+    "contextRequirementsLoaded": [
+      {
+        "path": "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "delivery-quality/page-rendering-quality-gate.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "delivery-quality/design-artifact-validation.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "delivery-quality/delivery-evidence-contract.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "visual-experience/visual-experience-guidelines.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      }
+    ],
+    "contextReadScope": {
+      "mainAgent": {
+        "forbiddenReads": [
+          "other intent-workflows/**",
+          "Sub-Agent implementation files before dispatch"
+        ]
+      },
+      "pageSubAgent": {
+        "allowedReads": [
+          "current lane page runtime guide",
+          "current lane dispatch contract excerpt",
+          "current Page Packet",
+          "supplementaryReads[] only"
+        ],
+        "forbiddenReads": [
+          "SKILL.md full re-read",
+          "other intent-workflows/**",
+          "full runtime-orchestration-summary.json unless explicitly sliced"
+        ]
+      }
+    },
+    "validationRunDiscipline": {
+      "maxFullValidationRuns": 2,
+      "softWarningsTriggerRepair": false,
+      "blockingRepairMode": "targeted-once",
+      "forbiddenRepairTriggers": [
+        "soft-warning-only",
+        "provenance-warning-only",
+        "style-warning-only"
+      ]
+    },
+    "lowValueCallWatchdog": {
+      "applies": true,
+      "noProgressSignals": [
+        "no_tool_call",
+        "no_artifact_diff",
+        "no_structured_decision"
+      ],
+      "noProgressNextAction": "enter_readiness_or_blocked_summary"
+    },
+    "intentProfile": {
+      "caseFamily": "free_exploration",
+      "routingReason": "Open-ended mobile app creation with no Library or restore target"
+    },
+    "sharedProjectShellContract": {
+      "mobileNavigation": {
+        "type": "bottom-tab",
+        "items": [
+          {
+            "key": "home",
+            "label": "首页",
+            "icon": "home"
+          },
+          {
+            "key": "listening",
+            "label": "听力",
+            "icon": "headphones"
+          },
+          {
+            "key": "reading",
+            "label": "阅读",
+            "icon": "book-open"
+          },
+          {
+            "key": "writing",
+            "label": "写作",
+            "icon": "pen-tool"
+          },
+          {
+            "key": "speaking",
+            "label": "口语",
+            "icon": "mic"
+          },
+          {
+            "key": "vocab",
+            "label": "词汇",
+            "icon": "layers"
+          },
+          {
+            "key": "progress",
+            "label": "进度",
+            "icon": "trending-up"
+          }
+        ],
+        "heightPx": 64,
+        "position": "flow-bottom",
+        "activeState": "data-active",
+        "structure": {
+          "canonicalHtmlByKey": {
+            "home": "<nav class=\"bottom-nav\" data-mobile-nav=\"global\" style=\"height:64px\">\n  <a class=\"nav-item\" data-active=\"true\" id=\"nav-home\" data-dom-id=\"nav-home\" data-nav-key=\"home\"><div class=\"nav-icon-bg\" style=\"background:var(--c-home);color:#fff\"><i data-lucide=\"home\"></i></div><span class=\"whitespace-nowrap truncate\">首页</span></a>\n  <a class=\"nav-item\" id=\"nav-listening\" data-dom-id=\"nav-listening\" data-nav-key=\"listening\"><div class=\"nav-icon-bg\"><i data-lucide=\"headphones\"></i></div><span class=\"whitespace-nowrap truncate\">听力</span></a>\n  <a class=\"nav-item\" id=\"nav-reading\" data-dom-id=\"nav-reading\" data-nav-key=\"reading\"><div class=\"nav-icon-bg\"><i data-lucide=\"book-open\"></i></div><span class=\"whitespace-nowrap truncate\">阅读</span></a>\n  <a class=\"nav-item\" id=\"nav-writing\" data-dom-id=\"nav-writing\" data-nav-key=\"writing\"><div class=\"nav-icon-bg\"><i data-lucide=\"pen-tool\"></i></div><span class=\"whitespace-nowrap truncate\">写作</span></a>\n  <a class=\"nav-item\" id=\"nav-speaking\" data-dom-id=\"nav-speaking\" data-nav-key=\"speaking\"><div class=\"nav-icon-bg\"><i data-lucide=\"mic\"></i></div><span class=\"whitespace-nowrap truncate\">口语</span></a>\n  <a class=\"nav-item\" id=\"nav-vocab\" data-dom-id=\"nav-vocab\" data-nav-key=\"vocab\"><div class=\"nav-icon-bg\"><i data-lucide=\"layers\"></i></div><span class=\"whitespace-nowrap truncate\">词汇</span></a>\n  <a class=\"nav-item\" id=\"nav-progress\" data-dom-id=\"nav-progress\" data-nav-key=\"progress\"><div class=\"nav-icon-bg\"><i data-lucide=\"trending-up\"></i></div><span class=\"whitespace-nowrap truncate\">进度</span></a>\n</nav>",
+            "listening": "<nav class=\"bottom-nav\" data-mobile-nav=\"global\" style=\"height:64px\">\n  <a class=\"nav-item\" id=\"nav-home\" data-dom-id=\"nav-home\" data-nav-key=\"home\"><div class=\"nav-icon-bg\"><i data-lucide=\"home\"></i></div><span class=\"whitespace-nowrap truncate\">首页</span></a>\n  <a class=\"nav-item\" data-active=\"true\" id=\"nav-listening\" data-dom-id=\"nav-listening\" data-nav-key=\"listening\"><div class=\"nav-icon-bg\" style=\"background:var(--c-listening);color:#fff\"><i data-lucide=\"headphones\"></i></div><span class=\"whitespace-nowrap truncate\">听力</span></a>\n  <a class=\"nav-item\" id=\"nav-reading\" data-dom-id=\"nav-reading\" data-nav-key=\"reading\"><div class=\"nav-icon-bg\"><i data-lucide=\"book-open\"></i></div><span class=\"whitespace-nowrap truncate\">阅读</span></a>\n  <a class=\"nav-item\" id=\"nav-writing\" data-dom-id=\"nav-writing\" data-nav-key=\"writing\"><div class=\"nav-icon-bg\"><i data-lucide=\"pen-tool\"></i></div><span class=\"whitespace-nowrap truncate\">写作</span></a>\n  <a class=\"nav-item\" id=\"nav-speaking\" data-dom-id=\"nav-speaking\" data-nav-key=\"speaking\"><div class=\"nav-icon-bg\"><i data-lucide=\"mic\"></i></div><span class=\"whitespace-nowrap truncate\">口语</span></a>\n  <a class=\"nav-item\" id=\"nav-vocab\" data-dom-id=\"nav-vocab\" data-nav-key=\"vocab\"><div class=\"nav-icon-bg\"><i data-lucide=\"layers\"></i></div><span class=\"whitespace-nowrap truncate\">词汇</span></a>\n  <a class=\"nav-item\" id=\"nav-progress\" data-dom-id=\"nav-progress\" data-nav-key=\"progress\"><div class=\"nav-icon-bg\"><i data-lucide=\"trending-up\"></i></div><span class=\"whitespace-nowrap truncate\">进度</span></a>\n</nav>",
+            "reading": "<nav class=\"bottom-nav\" data-mobile-nav=\"global\" style=\"height:64px\">\n  <a class=\"nav-item\" id=\"nav-home\" data-dom-id=\"nav-home\" data-nav-key=\"home\"><div class=\"nav-icon-bg\"><i data-lucide=\"home\"></i></div><span class=\"whitespace-nowrap truncate\">首页</span></a>\n  <a class=\"nav-item\" id=\"nav-listening\" data-dom-id=\"nav-listening\" data-nav-key=\"listening\"><div class=\"nav-icon-bg\"><i data-lucide=\"headphones\"></i></div><span class=\"whitespace-nowrap truncate\">听力</span></a>\n  <a class=\"nav-item\" data-active=\"true\" id=\"nav-reading\" data-dom-id=\"nav-reading\" data-nav-key=\"reading\"><div class=\"nav-icon-bg\" style=\"background:var(--c-reading);color:#fff\"><i data-lucide=\"book-open\"></i></div><span class=\"whitespace-nowrap truncate\">阅读</span></a>\n  <a class=\"nav-item\" id=\"nav-writing\" data-dom-id=\"nav-writing\" data-nav-key=\"writing\"><div class=\"nav-icon-bg\"><i data-lucide=\"pen-tool\"></i></div><span class=\"whitespace-nowrap truncate\">写作</span></a>\n  <a class=\"nav-item\" id=\"nav-speaking\" data-dom-id=\"nav-speaking\" data-nav-key=\"speaking\"><div class=\"nav-icon-bg\"><i data-lucide=\"mic\"></i></div><span class=\"whitespace-nowrap truncate\">口语</span></a>\n  <a class=\"nav-item\" id=\"nav-vocab\" data-dom-id=\"nav-vocab\" data-nav-key=\"vocab\"><div class=\"nav-icon-bg\"><i data-lucide=\"layers\"></i></div><span class=\"whitespace-nowrap truncate\">词汇</span></a>\n  <a class=\"nav-item\" id=\"nav-progress\" data-dom-id=\"nav-progress\" data-nav-key=\"progress\"><div class=\"nav-icon-bg\"><i data-lucide=\"trending-up\"></i></div><span class=\"whitespace-nowrap truncate\">进度</span></a>\n</nav>",
+            "writing": "<nav class=\"bottom-nav\" data-mobile-nav=\"global\" style=\"height:64px\">\n  <a class=\"nav-item\" id=\"nav-home\" data-dom-id=\"nav-home\" data-nav-key=\"home\"><div class=\"nav-icon-bg\"><i data-lucide=\"home\"></i></div><span class=\"whitespace-nowrap truncate\">首页</span></a>\n  <a class=\"nav-item\" id=\"nav-listening\" data-dom-id=\"nav-listening\" data-nav-key=\"listening\"><div class=\"nav-icon-bg\"><i data-lucide=\"headphones\"></i></div><span class=\"whitespace-nowrap truncate\">听力</span></a>\n  <a class=\"nav-item\" id=\"nav-reading\" data-dom-id=\"nav-reading\" data-nav-key=\"reading\"><div class=\"nav-icon-bg\"><i data-lucide=\"book-open\"></i></div><span class=\"whitespace-nowrap truncate\">阅读</span></a>\n  <a class=\"nav-item\" data-active=\"true\" id=\"nav-writing\" data-dom-id=\"nav-writing\" data-nav-key=\"writing\"><div class=\"nav-icon-bg\" style=\"background:var(--c-writing);color:#fff\"><i data-lucide=\"pen-tool\"></i></div><span class=\"whitespace-nowrap truncate\">写作</span></a>\n  <a class=\"nav-item\" id=\"nav-speaking\" data-dom-id=\"nav-speaking\" data-nav-key=\"speaking\"><div class=\"nav-icon-bg\"><i data-lucide=\"mic\"></i></div><span class=\"whitespace-nowrap truncate\">口语</span></a>\n  <a class=\"nav-item\" id=\"nav-vocab\" data-dom-id=\"nav-vocab\" data-nav-key=\"vocab\"><div class=\"nav-icon-bg\"><i data-lucide=\"layers\"></i></div><span class=\"whitespace-nowrap truncate\">词汇</span></a>\n  <a class=\"nav-item\" id=\"nav-progress\" data-dom-id=\"nav-progress\" data-nav-key=\"progress\"><div class=\"nav-icon-bg\"><i data-lucide=\"trending-up\"></i></div><span class=\"whitespace-nowrap truncate\">进度</span></a>\n</nav>",
+            "speaking": "<nav class=\"bottom-nav\" data-mobile-nav=\"global\" style=\"height:64px\">\n  <a class=\"nav-item\" id=\"nav-home\" data-dom-id=\"nav-home\" data-nav-key=\"home\"><div class=\"nav-icon-bg\"><i data-lucide=\"home\"></i></div><span class=\"whitespace-nowrap truncate\">首页</span></a>\n  <a class=\"nav-item\" id=\"nav-listening\" data-dom-id=\"nav-listening\" data-nav-key=\"listening\"><div class=\"nav-icon-bg\"><i data-lucide=\"headphones\"></i></div><span class=\"whitespace-nowrap truncate\">听力</span></a>\n  <a class=\"nav-item\" id=\"nav-reading\" data-dom-id=\"nav-reading\" data-nav-key=\"reading\"><div class=\"nav-icon-bg\"><i data-lucide=\"book-open\"></i></div><span class=\"whitespace-nowrap truncate\">阅读</span></a>\n  <a class=\"nav-item\" id=\"nav-writing\" data-dom-id=\"nav-writing\" data-nav-key=\"writing\"><div class=\"nav-icon-bg\"><i data-lucide=\"pen-tool\"></i></div><span class=\"whitespace-nowrap truncate\">写作</span></a>\n  <a class=\"nav-item\" data-active=\"true\" id=\"nav-speaking\" data-dom-id=\"nav-speaking\" data-nav-key=\"speaking\"><div class=\"nav-icon-bg\" style=\"background:var(--c-speaking);color:#fff\"><i data-lucide=\"mic\"></i></div><span class=\"whitespace-nowrap truncate\">口语</span></a>\n  <a class=\"nav-item\" id=\"nav-vocab\" data-dom-id=\"nav-vocab\" data-nav-key=\"vocab\"><div class=\"nav-icon-bg\"><i data-lucide=\"layers\"></i></div><span class=\"whitespace-nowrap truncate\">词汇</span></a>\n  <a class=\"nav-item\" id=\"nav-progress\" data-dom-id=\"nav-progress\" data-nav-key=\"progress\"><div class=\"nav-icon-bg\"><i data-lucide=\"trending-up\"></i></div><span class=\"whitespace-nowrap truncate\">进度</span></a>\n</nav>",
+            "vocab": "<nav class=\"bottom-nav\" data-mobile-nav=\"global\" style=\"height:64px\">\n  <a class=\"nav-item\" id=\"nav-home\" data-dom-id=\"nav-home\" data-nav-key=\"home\"><div class=\"nav-icon-bg\"><i data-lucide=\"home\"></i></div><span class=\"whitespace-nowrap truncate\">首页</span></a>\n  <a class=\"nav-item\" id=\"nav-listening\" data-dom-id=\"nav-listening\" data-nav-key=\"listening\"><div class=\"nav-icon-bg\"><i data-lucide=\"headphones\"></i></div><span class=\"whitespace-nowrap truncate\">听力</span></a>\n  <a class=\"nav-item\" id=\"nav-reading\" data-dom-id=\"nav-reading\" data-nav-key=\"reading\"><div class=\"nav-icon-bg\"><i data-lucide=\"book-open\"></i></div><span class=\"whitespace-nowrap truncate\">阅读</span></a>\n  <a class=\"nav-item\" id=\"nav-writing\" data-dom-id=\"nav-writing\" data-nav-key=\"writing\"><div class=\"nav-icon-bg\"><i data-lucide=\"pen-tool\"></i></div><span class=\"whitespace-nowrap truncate\">写作</span></a>\n  <a class=\"nav-item\" id=\"nav-speaking\" data-dom-id=\"nav-speaking\" data-nav-key=\"speaking\"><div class=\"nav-icon-bg\"><i data-lucide=\"mic\"></i></div><span class=\"whitespace-nowrap truncate\">口语</span></a>\n  <a class=\"nav-item\" data-active=\"true\" id=\"nav-vocab\" data-dom-id=\"nav-vocab\" data-nav-key=\"vocab\"><div class=\"nav-icon-bg\" style=\"background:var(--c-vocab);color:#fff\"><i data-lucide=\"layers\"></i></div><span class=\"whitespace-nowrap truncate\">词汇</span></a>\n  <a class=\"nav-item\" id=\"nav-progress\" data-dom-id=\"nav-progress\" data-nav-key=\"progress\"><div class=\"nav-icon-bg\"><i data-lucide=\"trending-up\"></i></div><span class=\"whitespace-nowrap truncate\">进度</span></a>\n</nav>",
+            "progress": "<nav class=\"bottom-nav\" data-mobile-nav=\"global\" style=\"height:64px\">\n  <a class=\"nav-item\" id=\"nav-home\" data-dom-id=\"nav-home\" data-nav-key=\"home\"><div class=\"nav-icon-bg\"><i data-lucide=\"home\"></i></div><span class=\"whitespace-nowrap truncate\">首页</span></a>\n  <a class=\"nav-item\" id=\"nav-listening\" data-dom-id=\"nav-listening\" data-nav-key=\"listening\"><div class=\"nav-icon-bg\"><i data-lucide=\"headphones\"></i></div><span class=\"whitespace-nowrap truncate\">听力</span></a>\n  <a class=\"nav-item\" id=\"nav-reading\" data-dom-id=\"nav-reading\" data-nav-key=\"reading\"><div class=\"nav-icon-bg\"><i data-lucide=\"book-open\"></i></div><span class=\"whitespace-nowrap truncate\">阅读</span></a>\n  <a class=\"nav-item\" id=\"nav-writing\" data-dom-id=\"nav-writing\" data-nav-key=\"writing\"><div class=\"nav-icon-bg\"><i data-lucide=\"pen-tool\"></i></div><span class=\"whitespace-nowrap truncate\">写作</span></a>\n  <a class=\"nav-item\" id=\"nav-speaking\" data-dom-id=\"nav-speaking\" data-nav-key=\"speaking\"><div class=\"nav-icon-bg\"><i data-lucide=\"mic\"></i></div><span class=\"whitespace-nowrap truncate\">口语</span></a>\n  <a class=\"nav-item\" id=\"nav-vocab\" data-dom-id=\"nav-vocab\" data-nav-key=\"vocab\"><div class=\"nav-icon-bg\"><i data-lucide=\"layers\"></i></div><span class=\"whitespace-nowrap truncate\">词汇</span></a>\n  <a class=\"nav-item\" data-active=\"true\" id=\"nav-progress\" data-dom-id=\"nav-progress\" data-nav-key=\"progress\"><div class=\"nav-icon-bg\" style=\"background:var(--c-progress);color:#fff\"><i data-lucide=\"trending-up\"></i></div><span class=\"whitespace-nowrap truncate\">进度</span></a>\n</nav>"
+          }
+        },
+        "applies": true
+      }
+    },
+    "validationHistory": [
+      {
+        "reportPath": "validation-report.json",
+        "reportHash": "3d1b28fe1033c7c51be43ab8741012417739c1a4f1270f68b18b4528688211e6",
+        "checkedAt": "2026-07-29T10:43:21.661Z",
+        "success": false,
+        "exitCode": 1,
+        "renderBlockingErrorCount": 7,
+        "repairPlanHints": [
+          "mobile-navigation-consistency",
+          "mobile-navigation-consistency",
+          "mobile-navigation-consistency",
+          "mobile-navigation-consistency",
+          "mobile-navigation-consistency",
+          "mobile-navigation-consistency",
+          "mobile-navigation-consistency",
+          "hardcoded-color-in-body",
+          "hardcoded-color-in-body",
+          "hardcoded-color-in-body",
+          "hardcoded-color-in-body",
+          "hardcoded-color-in-body",
+          "hardcoded-color-in-body",
+          "hardcoded-color-in-body"
+        ],
+        "errorSignatures": [
+          {
+            "errorClass": "mobile-navigation-consistency",
+            "normalized": "[mobile-navigation-consistency] pages/home.html: mobile nav height missing does not match mobileNavigation.heightPx 64px. Repair: rebuild the Page Packet with Mobile Navigation Contract and copy canonicalNavHtml. If this is post-validation repair, run repair-mobile-navigation-flow.mjs once; do not patch individual span/data-dom-id/class fragments.",
+            "signature": "393da9c2d635f175366bc8747eb31f24974f5608975611fd5233b2cadeea50e0"
+          },
+          {
+            "errorClass": "mobile-navigation-consistency",
+            "normalized": "[mobile-navigation-consistency] pages/listening.html: mobile nav height missing does not match mobileNavigation.heightPx 64px. Repair: rebuild the Page Packet with Mobile Navigation Contract and copy canonicalNavHtml. If this is post-validation repair, run repair-mobile-navigation-flow.mjs once; do not patch individual span/data-dom-id/class fragments.",
+            "signature": "3f57f67b4225a1f5a52ccb0d1c47dc20ef9a35e82ea54e1a303b75a82c08b681"
+          },
+          {
+            "errorClass": "mobile-navigation-consistency",
+            "normalized": "[mobile-navigation-consistency] pages/reading.html: mobile nav height missing does not match mobileNavigation.heightPx 64px. Repair: rebuild the Page Packet with Mobile Navigation Contract and copy canonicalNavHtml. If this is post-validation repair, run repair-mobile-navigation-flow.mjs once; do not patch individual span/data-dom-id/class fragments.",
+            "signature": "f1771b30ca4deee820c999c64346493f5159acdbd028d57949a56c855c1ec141"
+          },
+          {
+            "errorClass": "mobile-navigation-consistency",
+            "normalized": "[mobile-navigation-consistency] pages/writing.html: mobile nav height missing does not match mobileNavigation.heightPx 64px. Repair: rebuild the Page Packet with Mobile Navigation Contract and copy canonicalNavHtml. If this is post-validation repair, run repair-mobile-navigation-flow.mjs once; do not patch individual span/data-dom-id/class fragments.",
+            "signature": "e243c95678dc8a6bb8411ec4ca6a95faa168219acb59761220500723acd9f24b"
+          },
+          {
+            "errorClass": "mobile-navigation-consistency",
+            "normalized": "[mobile-navigation-consistency] pages/speaking.html: mobile nav height missing does not match mobileNavigation.heightPx 64px. Repair: rebuild the Page Packet with Mobile Navigation Contract and copy canonicalNavHtml. If this is post-validation repair, run repair-mobile-navigation-flow.mjs once; do not patch individual span/data-dom-id/class fragments.",
+            "signature": "fe574d6ec267a38fb81e85512dac5c3ee31eb3ca2cf1206d7858481d731662ad"
+          },
+          {
+            "errorClass": "mobile-navigation-consistency",
+            "normalized": "[mobile-navigation-consistency] pages/vocab.html: mobile nav height missing does not match mobileNavigation.heightPx 64px. Repair: rebuild the Page Packet with Mobile Navigation Contract and copy canonicalNavHtml. If this is post-validation repair, run repair-mobile-navigation-flow.mjs once; do not patch individual span/data-dom-id/class fragments.",
+            "signature": "cf6b32dd70d9307cae8bc3c59e681e52eb6f78b8087aa0acdac1317d3ca428f7"
+          },
+          {
+            "errorClass": "mobile-navigation-consistency",
+            "normalized": "[mobile-navigation-consistency] pages/progress.html: mobile nav height missing does not match mobileNavigation.heightPx 64px. Repair: rebuild the Page Packet with Mobile Navigation Contract and copy canonicalNavHtml. If this is post-validation repair, run repair-mobile-navigation-flow.mjs once; do not patch individual span/data-dom-id/class fragments.",
+            "signature": "64aec287b2df2e2970f5ea332e84622523ce66207439f5e700b409c5e859fea4"
+          }
+        ],
+        "terminalState": null
+      },
+      {
+        "reportPath": "validation-report.json",
+        "reportHash": "069dd515442294031030db67061fc43d6b887692a102cdadf2a0c68ecd0da704",
+        "checkedAt": "2026-07-29T10:48:27.771Z",
+        "success": true,
+        "exitCode": 0,
+        "renderBlockingErrorCount": 0,
+        "repairPlanHints": [
+          "hardcoded-color-in-body",
+          "hardcoded-color-in-body",
+          "hardcoded-color-in-body",
+          "hardcoded-color-in-body",
+          "hardcoded-color-in-body",
+          "hardcoded-color-in-body",
+          "hardcoded-color-in-body"
+        ],
+        "errorSignatures": [],
+        "terminalState": null
+      }
+    ],
+    "validationRepairLedger": [
+      {
+        "failedReportPath": "validation-report.json",
+        "failedReportHash": "3d1b28fe1033c7c51be43ab8741012417739c1a4f1270f68b18b4528688211e6",
+        "repairWorkflowReadPath": "intent-workflows/intent-project-mutation/main-agent-repair-workflow.md",
+        "repairStartedAt": "2026-07-29T10:45:43.874Z",
+        "repairEntryStatus": "revalidated-success",
+        "ownerTriage": [
+          {
+            "owner": "main-agent",
+            "errorClass": "mobile-navigation-consistency",
+            "affectedFiles": [
+              "pages/home.html"
+            ],
+            "repairScope": "all-pages-with-mobile-nav",
+            "strategy": "run_repair_mobile_navigation_once"
+          },
+          {
+            "owner": "main-agent",
+            "errorClass": "mobile-navigation-consistency",
+            "affectedFiles": [
+              "pages/listening.html"
+            ],
+            "repairScope": "all-pages-with-mobile-nav",
+            "strategy": "run_repair_mobile_navigation_once"
+          },
+          {
+            "owner": "main-agent",
+            "errorClass": "mobile-navigation-consistency",
+            "affectedFiles": [
+              "pages/reading.html"
+            ],
+            "repairScope": "all-pages-with-mobile-nav",
+            "strategy": "run_repair_mobile_navigation_once"
+          },
+          {
+            "owner": "main-agent",
+            "errorClass": "mobile-navigation-consistency",
+            "affectedFiles": [
+              "pages/writing.html"
+            ],
+            "repairScope": "all-pages-with-mobile-nav",
+            "strategy": "run_repair_mobile_navigation_once"
+          },
+          {
+            "owner": "main-agent",
+            "errorClass": "mobile-navigation-consistency",
+            "affectedFiles": [
+              "pages/speaking.html"
+            ],
+            "repairScope": "all-pages-with-mobile-nav",
+            "strategy": "run_repair_mobile_navigation_once"
+          },
+          {
+            "owner": "main-agent",
+            "errorClass": "mobile-navigation-consistency",
+            "affectedFiles": [
+              "pages/vocab.html"
+            ],
+            "repairScope": "all-pages-with-mobile-nav",
+            "strategy": "run_repair_mobile_navigation_once"
+          },
+          {
+            "owner": "main-agent",
+            "errorClass": "mobile-navigation-consistency",
+            "affectedFiles": [
+              "pages/progress.html"
+            ],
+            "repairScope": "all-pages-with-mobile-nav",
+            "strategy": "run_repair_mobile_navigation_once"
+          },
+          {
+            "owner": "sub-agent",
+            "errorClass": "hardcoded-color-in-body",
+            "affectedFiles": [
+              "home.html"
+            ],
+            "repairScope": "targeted-token-replace",
+            "strategy": "targeted_token_replace_once"
+          },
+          {
+            "owner": "sub-agent",
+            "errorClass": "hardcoded-color-in-body",
+            "affectedFiles": [
+              "listening.html"
+            ],
+            "repairScope": "targeted-token-replace",
+            "strategy": "targeted_token_replace_once"
+          },
+          {
+            "owner": "sub-agent",
+            "errorClass": "hardcoded-color-in-body",
+            "affectedFiles": [
+              "progress.html"
+            ],
+            "repairScope": "targeted-token-replace",
+            "strategy": "targeted_token_replace_once"
+          },
+          {
+            "owner": "sub-agent",
+            "errorClass": "hardcoded-color-in-body",
+            "affectedFiles": [
+              "reading.html"
+            ],
+            "repairScope": "targeted-token-replace",
+            "strategy": "targeted_token_replace_once"
+          },
+          {
+            "owner": "sub-agent",
+            "errorClass": "hardcoded-color-in-body",
+            "affectedFiles": [
+              "speaking.html"
+            ],
+            "repairScope": "targeted-token-replace",
+            "strategy": "targeted_token_replace_once"
+          },
+          {
+            "owner": "sub-agent",
+            "errorClass": "hardcoded-color-in-body",
+            "affectedFiles": [
+              "vocab.html"
+            ],
+            "repairScope": "targeted-token-replace",
+            "strategy": "targeted_token_replace_once"
+          },
+          {
+            "owner": "sub-agent",
+            "errorClass": "hardcoded-color-in-body",
+            "affectedFiles": [
+              "writing.html"
+            ],
+            "repairScope": "targeted-token-replace",
+            "strategy": "targeted_token_replace_once"
+          }
+        ],
+        "repairPlanHints": [
+          {
+            "errorClass": "mobile-navigation-consistency",
+            "owner": "main-agent",
+            "repairScope": "all-pages-with-mobile-nav",
+            "strategy": "run_repair_mobile_navigation_once",
+            "affectedFiles": [
+              "pages/home.html"
+            ],
+            "repairReportPath": "mobile-nav-repair-report.json",
+            "repairAlreadyAttempted": false,
+            "allowSourceRead": "no-full-html-read",
+            "maxValidationRuns": 3
+          },
+          {
+            "errorClass": "mobile-navigation-consistency",
+            "owner": "main-agent",
+            "repairScope": "all-pages-with-mobile-nav",
+            "strategy": "run_repair_mobile_navigation_once",
+            "affectedFiles": [
+              "pages/listening.html"
+            ],
+            "repairReportPath": "mobile-nav-repair-report.json",
+            "repairAlreadyAttempted": false,
+            "allowSourceRead": "no-full-html-read",
+            "maxValidationRuns": 3
+          },
+          {
+            "errorClass": "mobile-navigation-consistency",
+            "owner": "main-agent",
+            "repairScope": "all-pages-with-mobile-nav",
+            "strategy": "run_repair_mobile_navigation_once",
+            "affectedFiles": [
+              "pages/reading.html"
+            ],
+            "repairReportPath": "mobile-nav-repair-report.json",
+            "repairAlreadyAttempted": false,
+            "allowSourceRead": "no-full-html-read",
+            "maxValidationRuns": 3
+          },
+          {
+            "errorClass": "mobile-navigation-consistency",
+            "owner": "main-agent",
+            "repairScope": "all-pages-with-mobile-nav",
+            "strategy": "run_repair_mobile_navigation_once",
+            "affectedFiles": [
+              "pages/writing.html"
+            ],
+            "repairReportPath": "mobile-nav-repair-report.json",
+            "repairAlreadyAttempted": false,
+            "allowSourceRead": "no-full-html-read",
+            "maxValidationRuns": 3
+          },
+          {
+            "errorClass": "mobile-navigation-consistency",
+            "owner": "main-agent",
+            "repairScope": "all-pages-with-mobile-nav",
+            "strategy": "run_repair_mobile_navigation_once",
+            "affectedFiles": [
+              "pages/speaking.html"
+            ],
+            "repairReportPath": "mobile-nav-repair-report.json",
+            "repairAlreadyAttempted": false,
+            "allowSourceRead": "no-full-html-read",
+            "maxValidationRuns": 3
+          },
+          {
+            "errorClass": "mobile-navigation-consistency",
+            "owner": "main-agent",
+            "repairScope": "all-pages-with-mobile-nav",
+            "strategy": "run_repair_mobile_navigation_once",
+            "affectedFiles": [
+              "pages/vocab.html"
+            ],
+            "repairReportPath": "mobile-nav-repair-report.json",
+            "repairAlreadyAttempted": false,
+            "allowSourceRead": "no-full-html-read",
+            "maxValidationRuns": 3
+          },
+          {
+            "errorClass": "mobile-navigation-consistency",
+            "owner": "main-agent",
+            "repairScope": "all-pages-with-mobile-nav",
+            "strategy": "run_repair_mobile_navigation_once",
+            "affectedFiles": [
+              "pages/progress.html"
+            ],
+            "repairReportPath": "mobile-nav-repair-report.json",
+            "repairAlreadyAttempted": false,
+            "allowSourceRead": "no-full-html-read",
+            "maxValidationRuns": 3
+          },
+          {
+            "errorClass": "hardcoded-color-in-body",
+            "owner": "sub-agent",
+            "repairScope": "targeted-token-replace",
+            "strategy": "targeted_token_replace_once",
+            "affectedFiles": [
+              "home.html"
+            ],
+            "repairReportPath": null,
+            "repairAlreadyAttempted": false,
+            "allowSourceRead": "no-full-html-read",
+            "maxValidationRuns": 2
+          },
+          {
+            "errorClass": "hardcoded-color-in-body",
+            "owner": "sub-agent",
+            "repairScope": "targeted-token-replace",
+            "strategy": "targeted_token_replace_once",
+            "affectedFiles": [
+              "listening.html"
+            ],
+            "repairReportPath": null,
+            "repairAlreadyAttempted": false,
+            "allowSourceRead": "no-full-html-read",
+            "maxValidationRuns": 2
+          },
+          {
+            "errorClass": "hardcoded-color-in-body",
+            "owner": "sub-agent",
+            "repairScope": "targeted-token-replace",
+            "strategy": "targeted_token_replace_once",
+            "affectedFiles": [
+              "progress.html"
+            ],
+            "repairReportPath": null,
+            "repairAlreadyAttempted": false,
+            "allowSourceRead": "no-full-html-read",
+            "maxValidationRuns": 2
+          },
+          {
+            "errorClass": "hardcoded-color-in-body",
+            "owner": "sub-agent",
+            "repairScope": "targeted-token-replace",
+            "strategy": "targeted_token_replace_once",
+            "affectedFiles": [
+              "reading.html"
+            ],
+            "repairReportPath": null,
+            "repairAlreadyAttempted": false,
+            "allowSourceRead": "no-full-html-read",
+            "maxValidationRuns": 2
+          },
+          {
+            "errorClass": "hardcoded-color-in-body",
+            "owner": "sub-agent",
+            "repairScope": "targeted-token-replace",
+            "strategy": "targeted_token_replace_once",
+            "affectedFiles": [
+              "speaking.html"
+            ],
+            "repairReportPath": null,
+            "repairAlreadyAttempted": false,
+            "allowSourceRead": "no-full-html-read",
+            "maxValidationRuns": 2
+          },
+          {
+            "errorClass": "hardcoded-color-in-body",
+            "owner": "sub-agent",
+            "repairScope": "targeted-token-replace",
+            "strategy": "targeted_token_replace_once",
+            "affectedFiles": [
+              "vocab.html"
+            ],
+            "repairReportPath": null,
+            "repairAlreadyAttempted": false,
+            "allowSourceRead": "no-full-html-read",
+            "maxValidationRuns": 2
+          },
+          {
+            "errorClass": "hardcoded-color-in-body",
+            "owner": "sub-agent",
+            "repairScope": "targeted-token-replace",
+            "strategy": "targeted_token_replace_once",
+            "affectedFiles": [
+              "writing.html"
+            ],
+            "repairReportPath": null,
+            "repairAlreadyAttempted": false,
+            "allowSourceRead": "no-full-html-read",
+            "maxValidationRuns": 2
+          }
+        ],
+        "repairActions": [
+          {
+            "owner": "main-agent",
+            "errorClass": "mobile-navigation-consistency",
+            "affectedFiles": [
+              "pages/home.html",
+              "pages/listening.html",
+              "pages/reading.html",
+              "pages/writing.html",
+              "pages/speaking.html",
+              "pages/vocab.html",
+              "pages/progress.html"
+            ],
+            "action": "run_repair_mobile_navigation_once",
+            "observedFileHashes": [
+              {
+                "path": "pages/home.html",
+                "hash": "ad4151f855bdd4f7f64d6863220f5cf93fa0493c98f68e2be7e3fbbed4233827"
+              },
+              {
+                "path": "pages/listening.html",
+                "hash": "685f54b06eed9c944c68a7aeda735f0ccce7903ba238132072f0dc2ba1209695"
+              },
+              {
+                "path": "pages/reading.html",
+                "hash": "b3f894db070ed61e37f94bbd72b331f58b0adf21918c5a7f4fbf055897698490"
+              },
+              {
+                "path": "pages/writing.html",
+                "hash": "66cbde6ee36859c9a5936fb512452a2ca81346288ccc5adc7e9a9153df4a04ff"
+              },
+              {
+                "path": "pages/speaking.html",
+                "hash": "6b355b4e91f463cb6e35b85009c5d56931024258cec2cddd4212ca93b760f123"
+              },
+              {
+                "path": "pages/vocab.html",
+                "hash": "1a284f88a3a6f2045bc46001e4f518dcda584a848d429525b3801b4a3458c6a5"
+              },
+              {
+                "path": "pages/progress.html",
+                "hash": "87c7c54940bada51b2ebf2732c99f1f9d3a8b976aa3dcaef4d33915b4e7690e8"
+              }
+            ],
+            "preEditFileHashes": [],
+            "postEditFileHashes": [],
+            "repairOwnedFields": [
+              "mobile-navigation-consistency"
+            ],
+            "recordedAt": "2026-07-29T10:46:26.854Z",
+            "repairActionTableRequired": true
+          }
+        ],
+        "revalidationReportPath": "validation-report.json",
+        "revalidationReportHash": "069dd515442294031030db67061fc43d6b887692a102cdadf2a0c68ecd0da704",
+        "revalidationSuccess": true,
+        "blockedReason": null,
+        "revalidationRecordedAt": "2026-07-29T10:48:49.653Z"
+      }
+    ],
+    "repairEntryEvidence": [
+      {
+        "failedReportPath": "validation-report.json",
+        "failedReportHash": "3d1b28fe1033c7c51be43ab8741012417739c1a4f1270f68b18b4528688211e6",
+        "repairWorkflowReadPath": "intent-workflows/intent-project-mutation/main-agent-repair-workflow.md",
+        "repairStartedAt": "2026-07-29T10:45:43.874Z",
+        "ledgerIndex": 0,
+        "ownerTriageCount": 14,
+        "repairActionCount": 1,
+        "revalidationReportPath": "validation-report.json",
+        "revalidationReportHash": "069dd515442294031030db67061fc43d6b887692a102cdadf2a0c68ecd0da704",
+        "revalidationSuccess": true
+      }
+    ],
+    "deviceType": "mobile"
+  },
+  "pages": [
+    {
+      "htmlSrc": "pages/home.html",
+      "mobileNavigationActiveKey": "home",
+      "mobileNavigationApplies": true
+    },
+    {
+      "htmlSrc": "pages/listening.html",
+      "mobileNavigationActiveKey": "listening",
+      "mobileNavigationApplies": true
+    },
+    {
+      "htmlSrc": "pages/reading.html",
+      "mobileNavigationActiveKey": "reading",
+      "mobileNavigationApplies": true
+    },
+    {
+      "htmlSrc": "pages/writing.html",
+      "mobileNavigationActiveKey": "writing",
+      "mobileNavigationApplies": true
+    },
+    {
+      "htmlSrc": "pages/speaking.html",
+      "mobileNavigationActiveKey": "speaking",
+      "mobileNavigationApplies": true
+    },
+    {
+      "htmlSrc": "pages/vocab.html",
+      "mobileNavigationActiveKey": "vocab",
+      "mobileNavigationApplies": true
+    },
+    {
+      "htmlSrc": "pages/progress.html",
+      "mobileNavigationActiveKey": "progress",
+      "mobileNavigationApplies": true
+    }
+  ]
+}

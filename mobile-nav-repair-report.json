@@ -1,0 +1,45 @@
+{
+  "success": true,
+  "repairedPages": [
+    {
+      "htmlSrc": "pages/home.html",
+      "action": "replace-data-mobile-nav-global",
+      "activeKey": "home"
+    },
+    {
+      "htmlSrc": "pages/listening.html",
+      "action": "replace-data-mobile-nav-global",
+      "activeKey": "listening"
+    },
+    {
+      "htmlSrc": "pages/reading.html",
+      "action": "replace-data-mobile-nav-global",
+      "activeKey": "reading"
+    },
+    {
+      "htmlSrc": "pages/writing.html",
+      "action": "replace-data-mobile-nav-global",
+      "activeKey": "writing"
+    },
+    {
+      "htmlSrc": "pages/speaking.html",
+      "action": "replace-data-mobile-nav-global",
+      "activeKey": "speaking"
+    },
+    {
+      "htmlSrc": "pages/vocab.html",
+      "action": "replace-data-mobile-nav-global",
+      "activeKey": "vocab"
+    },
+    {
+      "htmlSrc": "pages/progress.html",
+      "action": "replace-data-mobile-nav-global",
+      "activeKey": "progress"
+    }
+  ],
+  "skippedPages": [],
+  "failedPages": [],
+  "repairCount": 7,
+  "previousFailedReportDetected": false,
+  "checkedAt": "2026-07-29T10:48:21.716Z"
+}
