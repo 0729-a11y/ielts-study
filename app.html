@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="theme-color" content="#7C5CFC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="雅思学习">
+<title>雅思学习 - IELTS Study</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%237C5CFC'/%3E%3Ctext x='96' y='120' font-size='80' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EI%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%237C5CFC'/%3E%3Ctext x='96' y='120' font-size='80' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EI%3C/text%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+<script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#F5F0FF;--surface:#FFFFFF;--surface-2:#EDE5FF;--ink:#3D2C5C;--ink-2:#8A7A9A;--ink-3:#C0B0C8;--line:#E0D4F0;--border:#E0D4F0;
+--brand:#7C5CFC;--brand-soft:#E8DEFF;--brand-ink:#FFFFFF;
+--state-success:#B8E0D2;--state-warning:#FFE0B5;--state-error:#FFB3BA;--state-info:#C5D8F0;
+--c-home:#7C5CFC;--c-listening:#00B894;--c-reading:#0984E3;--c-writing:#FD79A8;--c-speaking:#FDCB6E;--c-vocab:#A29BFE;--c-progress:#00CEC9;
+--r-sm:6px;--r-md:14px;--r-lg:20px;--r-pill:999px;
+--shadow-1:0 2px 8px rgba(124,92,252,.06),0 1px 3px rgba(61,44,92,.04);
+--shadow-2:0 8px 24px -6px rgba(124,92,252,.15);
+--font-sans:"Inter","Noto Sans SC","PingFang SC",system-ui,sans-serif;--font-serif:"Noto Serif SC",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;font-family:var(--font-sans);background:var(--bg);color:var(--ink);overflow:hidden;}
+#app{display:flex;width:100%;max-width:480px;height:100%;margin:0 auto;background:var(--bg);position:relative;}
+#sidebar{width:76px;height:100%;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:12px 0 16px;gap:4px;overflow-y:auto;flex-shrink:0;z-index:10;}
+#main{flex:1;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px 16px;}
+.sidebar-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 4px;width:64px;border-radius:var(--r-md);cursor:pointer;transition:background .2s;flex-shrink:0;}
+.sidebar-item:hover{background:var(--surface-2);}
+.sidebar-item.active{background:var(--brand-soft);}
+.icon-bg{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .2s;}
+.sidebar-item:hover .icon-bg{transform:scale(1.06);}
+.sidebar-label{font-size:10px;color:var(--ink-2);font-weight:500;}
+.sidebar-item.active .sidebar-label{color:var(--ink);font-weight:600;}
+.card{background:var(--surface);border-radius:var(--r-lg);padding:18px;margin-bottom:14px;box-shadow:var(--shadow-1);border:1px solid var(--line);}
+.card-title{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.card-title svg{width:18px;height:18px;}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:var(--r-pill);font-size:11px;font-weight:600;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:var(--r-pill);font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .2s;font-family:var(--font-sans);}
+.btn:active{transform:scale(.96);}
+.btn-primary{background:var(--brand);color:var(--brand-ink);}
+.btn-primary:hover{background:#6B4CEC;}
+.btn-outline{background:transparent;color:var(--brand);border:1.5px solid var(--brand);}
+.btn-outline:hover{background:var(--brand-soft);}
+.btn-sm{padding:6px 14px;font-size:12px;}
+.btn-block{width:100%;}
+.progress-bar{height:8px;background:var(--surface-2);border-radius:var(--r-pill);overflow:hidden;}
+.progress-fill{height:100%;border-radius:var(--r-pill);transition:width .4s ease;}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:var(--r-pill);font-size:12px;font-weight:500;background:var(--surface-2);color:var(--ink-2);}
+.section-title{font-size:13px;font-weight:600;color:var(--ink-2);margin:18px 0 10px;text-transform:uppercase;letter-spacing:.5px;}
+.empty-state{text-align:center;padding:30px 16px;color:var(--ink-3);}
+.empty-state svg{width:36px;height:36px;margin-bottom:8px;}
+.task-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);}
+.task-item:last-child{border-bottom:none;}
+.task-check{width:22px;height:22px;border-radius:7px;border:2px solid var(--ink-3);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.task-check.done{background:var(--brand);border-color:var(--brand);}
+.task-check.done svg{width:14px;height:14px;color:#fff;}
+.task-check svg{width:0;height:0;transition:all .2s;overflow:hidden;}
+.task-check.done svg{width:14px;height:14px;}
+.task-text{font-size:14px;color:var(--ink);flex:1;}
+.task-item.done .task-text{text-decoration:line-through;color:var(--ink-3);}
+.task-del{cursor:pointer;color:var(--ink-3);padding:4px;}
+.task-del svg{width:16px;height:16px;}
+.record-item{padding:12px 0;border-bottom:1px solid var(--line);}
+.record-item:last-child{border-bottom:none;}
+.input-field{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--r-md);font-size:14px;font-family:var(--font-sans);background:var(--surface);color:var(--ink);outline:none;transition:border .2s;}
+.input-field:focus{border-color:var(--brand);}
+.input-label{font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:5px;display:block;}
+.tip-card{background:var(--brand-soft);border-radius:var(--r-md);padding:16px;cursor:pointer;transition:transform .2s;}
+.tip-card:active{transform:scale(.98);}
+.flip-card{perspective:1000px;height:240px;cursor:pointer;}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d;}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg);}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:var(--r-lg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;}
+.flip-front{background:var(--surface);border:2px solid var(--brand-soft);}
+.flip-back{background:var(--brand-soft);transform:rotateY(180deg);}
+.page-slide{animation:slideIn .3s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(61,44,92,.4);display:flex;align-items:flex-end;justify-content:center;z-index:100;backdrop-filter:blur(4px);}
+.modal-sheet{background:var(--surface);width:100%;max-width:480px;border-radius:var(--r-lg) var(--r-lg) 0 0;padding:20px;max-height:85vh;overflow-y:auto;animation:slideUp .3s ease;}
+@keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.module-card{background:var(--surface);border-radius:var(--r-md);padding:16px;box-shadow:var(--shadow-1);border:1px solid var(--line);cursor:pointer;transition:all .2s;text-align:center;}
+.module-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-2);}
+.module-card:active{transform:scale(.97);}
+.heat-cell{width:14px;height:14px;border-radius:3px;background:var(--surface-2);}
+.heat-1{background:#E8DEFF;}
+.heat-2{background:#C9B8FF;}
+.heat-3{background:#A78BFF;}
+.heat-4{background:#7C5CFC;}
+.quiz-option{padding:12px 16px;border:2px solid var(--border);border-radius:var(--r-md);cursor:pointer;transition:all .2s;font-size:14px;}
+.quiz-option:hover{border-color:var(--brand);background:var(--brand-soft);}
+.quiz-option.correct{border-color:#00B894;background:#B8E0D2;}
+.quiz-option.wrong{border-color:#FFB3BA;background:#FFB3BA;}
+.wave-bar{display:inline-block;width:4px;margin:0 2px;background:var(--brand);border-radius:2px;animation:wave 1s ease-in-out infinite;}
+@keyframes wave{0%,100%{height:8px;}50%{height:32px;}}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--ink-3);border-radius:4px;}
+.form-row{display:flex;gap:10px;margin-bottom:10px;}
+.form-row>*{flex:1;}
+.ring-progress{transform:rotate(-90deg);}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="sidebar"></div>
+  <div id="main"></div>
+</div>
+<script>
+// ===== Utils =====
+const LS = k => { try{return JSON.parse(localStorage.getItem('ielts_'+k))}catch(e){return null} };
+const setLS = (k,v) => localStorage.setItem('ielts_'+k, JSON.stringify(v));
+const today = () => new Date().toISOString().slice(0,10);
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function icons(){try{if(window.lucide)lucide.createIcons()}catch(e){}}
+let currentRoute='home';
+function switchModule(mod){currentRoute=mod;renderSidebar();route();}
+function route(){$('#main').innerHTML='<div class="page-slide">'+renderers[currentRoute]()+'</div>';icons();afterRender[currentRoute]&&afterRender[currentRoute]();}
+const renderers={};
+const afterRender={};
+
+// ===== Data: IELTS Vocabulary (85 words) =====
+const VOCAB=[
+{word:"abandon",phonetic:"/əˈbændən/",pos:"v.",meaning:"放弃，遗弃",example:"They had to abandon the project due to lack of funds."},
+{word:"abundant",phonetic:"/əˈbʌndənt/",pos:"adj.",meaning:"丰富的，充裕的",example:"The region has abundant natural resources."},
+{word:"accelerate",phonetic:"/əkˈseləreɪt/",pos:"v.",meaning:"加速",example:"The car accelerated to overtake the truck."},
+{word:"accommodate",phonetic:"/əˈkɒmədeɪt/",pos:"v.",meaning:"容纳，适应",example:"The hotel can accommodate up to 500 guests."},
+{word:"acknowledge",phonetic:"/əkˈnɒlɪdʒ/",pos:"v.",meaning:"承认，确认",example:"She acknowledged the difficulty of the task."},
+{word:"adequate",phonetic:"/ˈædɪkwət/",pos:"adj.",meaning:"足够的，适当的",example:"The food supply is adequate for the winter."},
+{word:"advocate",phonetic:"/ˈædvəkeɪt/",pos:"v.",meaning:"提倡，主张",example:"Many doctors advocate a healthy diet."},
+{word:"aesthetic",phonetic:"/iːsˈθetɪk/",pos:"adj.",meaning:"审美的，美学的",example:"The building has great aesthetic value."},
+{word:"ambiguous",phonetic:"/æmˈbɪɡjuəs/",pos:"adj.",meaning:"模棱两可的",example:"His answer was ambiguous and confusing."},
+{word:"analyze",phonetic:"/ˈænəlaɪz/",pos:"v.",meaning:"分析",example:"Scientists analyzed the data carefully."},
+{word:"anticipate",phonetic:"/ænˈtɪsɪpeɪt/",pos:"v.",meaning:"预期，预料",example:"We anticipate a large turnout at the event."},
+{word:"arbitrary",phonetic:"/ˈɑːbɪtrəri/",pos:"adj.",meaning:"任意的，武断的",example:"The decision seemed arbitrary and unfair."},
+{word:"ascertain",phonetic:"/ˌæsəˈteɪn/",pos:"v.",meaning:"查明，确定",example:"The police tried to ascertain the facts."},
+{word:"assemble",phonetic:"/əˈsembəl/",pos:"v.",meaning:"集合，组装",example:"Workers assembled the parts on the line."},
+{word:"assess",phonetic:"/əˈses/",pos:"v.",meaning:"评估，评价",example:"Teachers assess student progress regularly."},
+{word:"attribute",phonetic:"/əˈtrɪbjuːt/",pos:"v.",meaning:"归因于",example:"She attributed her success to hard work."},
+{word:"benevolent",phonetic:"/bəˈnevələnt/",pos:"adj.",meaning:"仁慈的，慈善的",example:"He was a benevolent ruler loved by all."},
+{word:"bias",phonetic:"/ˈbaɪəs/",pos:"n.",meaning:"偏见，偏袒",example:"The report showed a clear bias against women."},
+{word:"catalyst",phonetic:"/ˈkætəlɪst/",pos:"n.",meaning:"催化剂",example:"The event was a catalyst for change."},
+{word:"coherent",phonetic:"/kəʊˈhɪərənt/",pos:"adj.",meaning:"连贯的，一致的",example:"She gave a coherent explanation of the plan."},
+{word:"comprehensive",phonetic:"/ˌkɒmprɪˈhensɪv/",pos:"adj.",meaning:"全面的，综合的",example:"The report provides a comprehensive analysis."},
+{word:"concurrent",phonetic:"/kənˈkʌrənt/",pos:"adj.",meaning:"同时发生的",example:"There were three concurrent exhibitions."},
+{word:"constrain",phonetic:"/kənˈstreɪn/",pos:"v.",meaning:"限制，约束",example:"Budget constraints limited the project scope."},
+{word:"contemporary",phonetic:"/kənˈtemprəri/",pos:"adj.",meaning:"当代的，同时代的",example:"She enjoys contemporary art and music."},
+{word:"controversial",phonetic:"/ˌkɒntrəˈvɜːʃl/",pos:"adj.",meaning:"有争议的",example:"The topic remains highly controversial."},
+{word:"criterion",phonetic:"/kraɪˈtɪəriən/",pos:"n.",meaning:"标准，准则",example:"Price is not the only criterion for choice."},
+{word:"crucial",phonetic:"/ˈkruːʃl/",pos:"adj.",meaning:"至关重要的",example:"Water is crucial for survival."},
+{word:"cumulate",phonetic:"/ˈkjuːmjuleɪt/",pos:"v.",meaning:"积累，累积",example:"Errors cumulated over time became serious."},
+{word:"deliberate",phonetic:"/dɪˈlɪbərət/",pos:"adj.",meaning:"故意的，深思熟虑的",example:"It was a deliberate attempt to mislead."},
+{word:"detrimental",phonetic:"/ˌdetrɪˈmentl/",pos:"adj.",meaning:"有害的，不利的",example:"Smoking is detrimental to health."},
+{word:"deviate",phonetic:"/ˈdiːvieɪt/",pos:"v.",meaning:"偏离，背离",example:"Do not deviate from the original plan."},
+{word:"diverse",phonetic:"/daɪˈvɜːs/",pos:"adj.",meaning:"多样的，不同的",example:"The city has a diverse population."},
+{word:"domain",phonetic:"/dəˈmeɪn/",pos:"n.",meaning:"领域，范围",example:"This falls outside my domain of expertise."},
+{word:"dominate",phonetic:"/ˈdɒmɪneɪt/",pos:"v.",meaning:"支配，控制",example:"The company dominates the market."},
+{word:"elaborate",phonetic:"/ɪˈlæbərət/",pos:"adj.",meaning:"精心制作的，详尽的",example:"She gave an elaborate description of the event."},
+{word:"eminent",phonetic:"/ˈemɪnənt/",pos:"adj.",meaning:"杰出的，著名的",example:"He is an eminent scholar in the field."},
+{word:"empirical",phonetic:"/ɪmˈpɪrɪkl/",pos:"adj.",meaning:"经验的，实证的",example:"The theory lacks empirical evidence."},
+{word:"enhance",phonetic:"/ɪnˈhɑːns/",pos:"v.",meaning:"提高，增强",example:"Music can enhance your mood."},
+{word:"erratic",phonetic:"/ɪˈrætɪk/",pos:"adj.",meaning:"不稳定的，反复无常的",example:"The weather has been erratic this year."},
+{word:"essential",phonetic:"/ɪˈsenʃl/",pos:"adj.",meaning:"必要的，基本的",example:"Water is essential for all living things."},
+{word:"establish",phonetic:"/ɪˈstæblɪʃ/",pos:"v.",meaning:"建立，确立",example:"They established the company in 1990."},
+{word:"evaluate",phonetic:"/ɪˈvæljueɪt/",pos:"v.",meaning:"评估，评价",example:"We need to evaluate the results."},
+{word:"exacerbate",phonetic:"/ɪɡˈzæsəbeɪt/",pos:"v.",meaning:"恶化，加剧",example:"His remarks exacerbated the situation."},
+{word:"excessive",phonetic:"/ɪkˈsesɪv/",pos:"adj.",meaning:"过度的，过多的",example:"Excessive drinking harms the liver."},
+{word:"facilitate",phonetic:"/fəˈsɪlɪteɪt/",pos:"v.",meaning:"促进，使便利",example:"The new tool will facilitate collaboration."},
+{word:"feasible",phonetic:"/ˈfiːzəbl/",pos:"adj.",meaning:"可行的",example:"Is it feasible to finish by Friday?"},
+{word:"fluctuate",phonetic:"/ˈflʌktʃueɪt/",pos:"v.",meaning:"波动，起伏",example:"Prices fluctuate with demand."},
+{word:"fundamental",phonetic:"/ˌfʌndəˈmentl/",pos:"adj.",meaning:"基本的，根本的",example:"Trust is fundamental to any relationship."},
+{word:"generate",phonetic:"/ˈdʒenəreɪt/",pos:"v.",meaning:"产生，生成",example:"Solar panels generate electricity."},
+{word:"hypothesis",phonetic:"/haɪˈpɒθəsɪs/",pos:"n.",meaning:"假设，假说",example:"The experiment confirmed the hypothesis."},
+{word:"implement",phonetic:"/ˈɪmplɪment/",pos:"v.",meaning:"实施，执行",example:"They will implement the new policy next year."},
+{word:"implicit",phonetic:"/ɪmˈplɪsɪt/",pos:"adj.",meaning:"含蓄的，隐含的",example:"There was an implicit agreement between them."},
+{word:"incentive",phonetic:"/ɪnˈsentɪv/",pos:"n.",meaning:"激励，刺激",example:"Bonuses are an incentive for hard work."},
+{word:"incorporate",phonetic:"/ɪnˈkɔːpəreɪt/",pos:"v.",meaning:"包含，并入",example:"The design incorporates new features."},
+{word:"indicate",phonetic:"/ˈɪndɪkeɪt/",pos:"v.",meaning:"表明，指示",example:"The data indicates a clear trend."},
+{word:"inherent",phonetic:"/ɪnˈhɪərənt/",pos:"adj.",meaning:"固有的，内在的",example:"There are inherent risks in any investment."},
+{word:"innovate",phonetic:"/ˈɪnəveɪt/",pos:"v.",meaning:"创新，改革",example:"Companies must innovate to stay competitive."},
+{word:"integrate",phonetic:"/ˈɪntɪɡreɪt/",pos:"v.",meaning:"整合，融合",example:"We need to integrate the two systems."},
+{word:"interpret",phonetic:"/ɪnˈtɜːprɪt/",pos:"v.",meaning:"解释，口译",example:"She interpreted the data for the audience."},
+{word:"intervene",phonetic:"/ˌɪntəˈviːn/",pos:"v.",meaning:"干预，介入",example:"The government intervened to stop the crisis."},
+{word:"lucrative",phonetic:"/ˈluːkrətɪv/",pos:"adj.",meaning:"有利可图的",example:"The business proved to be highly lucrative."},
+{word:"manipulate",phonetic:"/məˈnɪpjuleɪt/",pos:"v.",meaning:"操纵，操作",example:"He manipulated the data to support his claim."},
+{word:"methodology",phonetic:"/ˌmeθəˈdɒlədʒi/",pos:"n.",meaning:"方法论，方法",example:"The methodology of the study was sound."},
+{word:"mitigate",phonetic:"/ˈmɪtɪɡeɪt/",pos:"v.",meaning:"减轻，缓和",example:"Steps were taken to mitigate the damage."},
+{word:"notion",phonetic:"/ˈnəʊʃn/",pos:"n.",meaning:"概念，观念",example:"He has no notion of the difficulty involved."},
+{word:"obscure",phonetic:"/əbˈskjʊə(r)/",pos:"adj.",meaning:"模糊的，晦涩的",example:"The meaning of the poem is obscure."},
+{word:"obstacle",phonetic:"/ˈɒbstəkl/",pos:"n.",meaning:"障碍，阻碍",example:"Lack of money was the main obstacle."},
+{word:"paradigm",phonetic:"/ˈpærədaɪm/",pos:"n.",meaning:"范式，典范",example:"This represents a new paradigm in education."},
+{word:"persistent",phonetic:"/pəˈsɪstənt/",pos:"adj.",meaning:"坚持的，持续的",example:"Her persistent efforts paid off."},
+{word:"phenomenon",phonetic:"/fəˈnɒmɪnən/",pos:"n.",meaning:"现象",example:"Auroras are a natural phenomenon."},
+{word:"prevalent",phonetic:"/ˈprevələnt/",pos:"adj.",meaning:"普遍的，流行的",example:"The disease is prevalent in tropical areas."},
+{word:"profound",phonetic:"/prəˈfaʊnd/",pos:"adj.",meaning:"深刻的，深远的",example:"The book had a profound impact on me."},
+{word:"propagate",phonetic:"/ˈprɒpəɡeɪt/",pos:"v.",meaning:"传播，繁殖",example:"Rumors propagate quickly online."},
+{word:"provisional",phonetic:"/prəˈvɪʒənl/",pos:"adj.",meaning:"临时的，暂定的",example:"We made a provisional booking."},
+{word:"refute",phonetic:"/rɪˈfjuːt/",pos:"v.",meaning:"反驳，驳斥",example:"He refuted the argument with evidence."},
+{word:"relevant",phonetic:"/ˈreləvənt/",pos:"adj.",meaning:"相关的，切题的",example:"This information is not relevant here."},
+{word:"resilient",phonetic:"/rɪˈzɪliənt/",pos:"adj.",meaning:"有弹性的，能恢复的",example:"Children are often very resilient."},
+{word:"significant",phonetic:"/sɪɡˈnɪfɪkənt/",pos:"adj.",meaning:"重要的，显著的",example:"There was a significant increase in sales."},
+{word:"subsequent",phonetic:"/ˈsʌbsɪkwənt/",pos:"adj.",meaning:"随后的，后来的",example:"Subsequent events proved him right."},
+{word:"sustain",phonetic:"/səˈsteɪn/",pos:"v.",meaning:"维持，支撑",example:"He could not sustain the effort for long."},
+{word:"tangible",phonetic:"/ˈtændʒəbl/",pos:"adj.",meaning:"有形的，可触的",example:"There is no tangible evidence."},
+{word:"tenant",phonetic:"/ˈtenənt/",pos:"n.",meaning:"租户，房客",example:"The tenant pays rent monthly."},
+{word:"threshold",phonetic:"/ˈθreʃhəʊld/",pos:"n.",meaning:"门槛，阈值",example:"The pain threshold varies by person."},
+{word:"transcend",phonetic:"/trænˈsend/",pos:"v.",meaning:"超越，超出",example:"Great art transcends cultural boundaries."},
+{word:"underlying",phonetic:"/ˌʌndəˈlaɪɪŋ/",pos:"adj.",meaning:"潜在的，根本的",example:"The underlying cause was never found."},
+{word:"utilitarian",phonetic:"/juːˌtɪlɪˈteəriən/",pos:"adj.",meaning:"实用的，功利主义的",example:"The design is utilitarian rather than beautiful."},
+{word:"viable",phonetic:"/ˈvaɪəbl/",pos:"adj.",meaning:"可行的，能存活的",example:"The plan is not economically viable."},
+{word:"volatile",phonetic:"/ˈvɒlətaɪl/",pos:"adj.",meaning:"易挥发的，反复无常的",example:"The stock market is highly volatile."},
+{word:"yield",phonetic:"/jiːld/",pos:"v.",meaning:"产出，屈服",example:"The farm yields a good harvest each year."}
+];
+
+// ===== Daily IELTS Words (30 for home rotation) =====
+const DAILY_WORDS=VOCAB.slice(0,30).map((w,i)=>({word:w.word,phonetic:w.phonetic,meaning:w.meaning,example:w.example}));
+
+// ===== Tips =====
+const LISTENING_TIPS=[
+"听力前先快速浏览题目，预测可能出现的答案类型（数字、人名、地点等）。",
+"注意听力中的转折词（but, however, although），答案往往出现在转折之后。",
+"拼写很重要！常见地名、人名拼写要熟练，注意大小写规则。",
+"地图题要注意方向词：opposite, next to, behind, in front of, on the corner of。",
+"数字和日期要重点练习：13 vs 30, 14 vs 40 等容易混淆的数字。",
+"多选题先标记确定答案，不确定的用排除法，不要在一道题上浪费太多时间。",
+"Section 4 学术讲座题，注意听主题句和定义句，信息密度大。",
+"填空题注意字数限制（NO MORE THAN TWO WORDS），超过会被扣分。",
+"注意同义替换，录音中的词可能与题目中的词不同但意思相同。",
+"精听练习时，逐句听写，对照原文找出听不出的连读和弱读。"
+];
+const READING_TIPS=[
+"先快速略读全文（skimming），了解文章主旨和段落大意，用时不超过2分钟。",
+"扫读（scanning）找关键词定位，注意同义替换词。",
+"T/F/NG 题要严格依据文章内容，不要加入个人推断，注意 NOT GIVEN 的判断。",
+"Heading 匹配题先看选项再读段落，注意段落首句通常是主题句。",
+"每篇阅读控制在20分钟以内，不要在难题上耗费过多时间。",
+"填空题注意语法和词性，答案要符合上下文逻辑。",
+"判断题中 'only, all, always' 等绝对词出现时通常是 FALSE。",
+"匹配题先做有把握的，排除已选项后缩小范围。",
+"注意文章中的逻辑关系词：因果、对比、递进等，帮助理解结构。",
+"遇到生词不要慌，通过上下文猜测词义，重点抓句子主干。"
+];
+const WRITING_TIPS=[
+"Task 1 图表作文要概括主要趋势和对比，不要罗列所有数据。",
+"Task 2 议论文要有明确的立场，开头段表明观点。",
+"每段以主题句开头，然后用例子或论据展开。",
+"注意字数：Task 1 至少150词，Task 2 至少250词。",
+"使用连接词使文章连贯：however, furthermore, in addition, consequently。",
+"避免重复用词，多用同义替换提升词汇多样性。",
+"检查语法错误：主谓一致、时态、单复数是常见扣分点。",
+"结尾段要总结观点，不要引入新的信息。"
+];
+const SPEAKING_TIPS=[
+"Part 1 回答要自然，每个问题扩展2-3句，不要只回答 Yes/No。",
+"Part 2 利用1分钟准备时间做笔记，按要点组织内容。",
+"Part 3 要展现深度思考，给出理由和例子支持观点。",
+"流利度比准确度更重要，不要因为纠结语法而频繁停顿。",
+"注意发音：重音、语调、连读，可以模仿录音练习。",
+"扩展答案的技巧：原因+例子+对比+个人经验。",
+"不要害怕纠正自己，自然的自我修正比流利地犯错更好。",
+"使用高级词汇和复杂句式展现语言能力。"
+];
+
+// ===== Speaking Topics =====
+const SPEAKING_TOPICS={
+part1:[
+{topic:"Hometown",questions:["Where is your hometown?","What do you like about your hometown?","Is there anything you dislike about it?","Would you say it's a good place to live?"]},
+{topic:"Study/Work",questions:["Are you a student or do you work?","What do you study/do?","Why did you choose this field?","What do you find most interesting about it?"]},
+{topic:"Hobbies",questions:["What do you do in your free time?","How long have you had this hobby?","Is it expensive?","Do you prefer indoor or outdoor activities?"]},
+{topic:"Weather",questions:["What's the weather like in your country?","Do you like hot or cold weather?","Does weather affect your mood?","What's your favorite season?"]},
+{topic:"Food",questions:["What's your favorite food?","Do you like cooking?","Is there any food you dislike?","How often do you eat out?"]},
+{topic:"Travel",questions:["Do you like traveling?","Where would you like to travel?","Do you prefer traveling alone or with others?","What's the best place you've visited?"]}
+],
+part2:[
+"Describe a person who has influenced you. You should say: who this person is, how you know them, what they are like, and explain why they influenced you.",
+"Describe a place you would like to visit. You should say: where it is, how you would get there, what you would do there, and explain why you want to visit.",
+"Describe an experience that was difficult. You should say: what it was, when it happened, how you dealt with it, and explain what you learned.",
+"Describe an object you value. You should say: what it is, how long you've had it, where you got it, and explain why it's important to you.",
+"Describe a skill you want to learn. You should say: what it is, why you want to learn it, how you would learn it, and explain how it would benefit you.",
+"Describe a memorable event. You should say: what it was, when it happened, who was there, and explain why it was memorable."
+],
+part3:[
+"Do you think role models are important for young people? Why?",
+"How does tourism affect local communities?",
+"What challenges do people face when learning new skills?",
+"Do you think technology has changed the way we communicate? How?",
+"Should schools focus more on practical skills or academic knowledge?",
+"What are the benefits and drawbacks of living in a big city?"]
+};
+
+// ===== Writing Templates =====
+const WRITING_TEMPLATES={
+task1:{
+title:"Task 1 图表写作模板",
+sections:[
+{name:"Introduction",template:"The [chart/graph/diagram] illustrates/shows/describes [what the chart shows] over the period from [year] to [year]."},
+{name:"Overview",template:"Overall, it is clear that [main trend 1], while [main trend 2]. [Highlight the most significant feature]."},
+{name:"Body Paragraph 1",template:"Looking at [first category], [describe the data with specific figures]. [Compare and contrast relevant points]."},
+{name:"Body Paragraph 2",template:"Turning to [second category], [describe the data]. [Make comparisons with previous paragraph if relevant]."}
+]},
+task2:{
+title:"Task 2 议论文模板",
+sections:[
+{name:"Introduction",template:"It is often argued that [paraphrase the topic]. While some people believe [opposing view], I personally agree that [your opinion] because [reason]."},
+{name:"Body Paragraph 1",template:"On the one hand, [first main argument]. For example, [supporting evidence]. This demonstrates that [conclusion of this point]."},
+{name:"Body Paragraph 2",template:"On the other hand, [second main argument]. Furthermore, [additional support]. Therefore, [conclusion of this point]."},
+{name:"Conclusion",template:"In conclusion, while [acknowledge opposing view], I believe that [restate opinion]. [Final thought or recommendation]."}
+]}
+};
+const TRANSITION_WORDS={
+"对比":["however","nevertheless","on the other hand","in contrast","whereas","while"],
+"因果":["therefore","consequently","as a result","due to","because of","thus"],
+"递进":["furthermore","moreover","in addition","additionally","what is more"],
+"举例":["for example","for instance","such as","namely","to illustrate"],
+"总结":["in conclusion","to sum up","overall","in summary","to conclude"]
+};
+
+// ===== Sidebar Config =====
+const SIDEBAR_ITEMS=[
+{key:"home",label:"首页",icon:"home",color:"var(--c-home)"},
+{key:"listening",label:"听力",icon:"headphones",color:"var(--c-listening)"},
+{key:"reading",label:"阅读",icon:"book-open",color:"var(--c-reading)"},
+{key:"writing",label:"写作",icon:"pen-tool",color:"var(--c-writing)"},
+{key:"speaking",label:"口语",icon:"mic",color:"var(--c-speaking)"},
+{key:"vocab",label:"词汇",icon:"layers",color:"var(--c-vocab)"},
+{key:"progress",label:"进度",icon:"trending-up",color:"var(--c-progress)"}
+];
+
+function renderSidebar(){
+$('#sidebar').innerHTML=SIDEBAR_ITEMS.map(item=>`
+<div class="sidebar-item ${currentRoute===item.key?'active':''}" onclick="switchModule('${item.key}')">
+  <div class="icon-bg" style="background:${item.color}1A;">
+    <i data-lucide="${item.icon}" style="width:20px;height:20px;color:${item.color};"></i>
+  </div>
+  <span class="sidebar-label">${item.label}</span>
+</div>`).join('');
+icons();
+}
+
+// ===== Task Management =====
+// 每日任务 JSON 地址。部署到 GitHub Pages 后，会自动指向同目录下的 daily-tasks.json
+const REMOTE_TASKS_URL='https://0729-a11y.github.io/ielts-study/daily-tasks.json';
+const DEFAULT_TASKS={
+listening:["剑桥雅思听力 Section 1","精听练习 30分钟","听力词汇听写","错题复盘"],
+reading:["剑桥雅思阅读 Passage 1","精读训练 20分钟","同义替换整理","长难句分析 5句","错题复盘"],
+writing:["Task 1 图表写作","Task 2 议论文写作","范文学习","语法检查","词汇替换练习"],
+speaking:["Part 1 练习","Part 2 话题卡练习","Part 3 深度讨论","录音回听","发音纠正"]
+};
+async function fetchRemoteTasks(){
+if(!REMOTE_TASKS_URL)return null;
+try{
+const res=await fetch(REMOTE_TASKS_URL+'?t='+Date.now(),{cache:'no-store'});
+if(!res.ok)return null;
+const data=await res.json();
+setLS('remote_tasks',data);
+setLS('remote_tasks_date',today());
+return data;
+}catch(e){return null;}
+}
+async function ensureTasksLoaded(date){
+const lastFetch=LS('remote_tasks_date');
+if(REMOTE_TASKS_URL&&lastFetch!==date){
+await fetchRemoteTasks();
+}
+}
+function clearLocalTasksForDate(date){
+let all=LS('tasks')||{};
+if(all[date])delete all[date];
+setLS('tasks',all);
+}
+function mergeTasks(oldTasks,newTexts){
+if(!Array.isArray(oldTasks)||oldTasks.length===0)return newTexts.map(t=>({id:uid(),text:t,done:false,custom:false,remote:true}));
+const merged=newTexts.map(text=>{
+const existing=oldTasks.find(x=>x.text===text&&!x.custom);
+if(existing)return{...existing,remote:true};
+return{id:uid(),text:text,done:false,custom:false,remote:true};
+});
+const customTasks=oldTasks.filter(x=>x.custom);
+return[...merged,...customTasks];
+}
+function getTasks(date,key){
+let all=LS('tasks')||{};
+if(!all[date])all[date]={listening:[],reading:[],writing:[],speaking:[]};
+const remote=LS('remote_tasks')||{};
+const dayTasks=remote.days&&remote.days[date];
+const hasRemoteDay=dayTasks&&Array.isArray(dayTasks[key])&&dayTasks[key].length>0;
+if(hasRemoteDay){
+all[date][key]=mergeTasks(all[date][key],dayTasks[key]);
+}else if(!all[date][key]||all[date][key].length===0){
+const fallback=(remote.fallback||DEFAULT_TASKS)[key]||DEFAULT_TASKS[key];
+all[date][key]=fallback.map(t=>({id:uid(),text:t,done:false,custom:false,remote:false}));
+}
+setLS('tasks',all);
+return all[date][key];
+}
+function toggleTask(date,key,taskId){
+let all=LS('tasks')||{};
+if(!all[date])all[date]={listening:[],reading:[],writing:[],speaking:[]};
+let tasks=all[date][key]||[];
+let t=tasks.find(x=>x.id===taskId);
+if(t){
+t.done=!t.done;
+setLS('tasks',all);
+if(t.done)markStudyDay(date);
+route();
+}
+}
+function addTask(date,key,text){
+let all=LS('tasks')||{};
+if(!all[date])all[date]={listening:[],reading:[],writing:[],speaking:[]};
+if(!all[date][key])all[date][key]=[];
+all[date][key].push({id:uid(),text:text,done:false,custom:true});
+setLS('tasks',all);
+route();
+}
+function delTask(date,key,taskId){
+let all=LS('tasks')||{};
+if(!all[date])all[date]={listening:[],reading:[],writing:[],speaking:[]};
+all[date][key]=(all[date][key]||[]).filter(x=>x.id!==taskId);
+setLS('tasks',all);
+route();
+}
+function taskProgress(date,key){
+let tasks=getTasks(date,key);
+let done=tasks.filter(t=>t.done).length;
+return tasks.length?Math.round(done/tasks.length*100):0;
+}
+function markStudyDay(date){
+let days=LS('study_days')||[];
+if(!days.includes(date)){days.push(date);setLS('study_days',days);}
+}
+function getStreak(){
+let days=(LS('study_days')||[]).sort();
+if(!days.length)return 0;
+let streak=0;
+let d=new Date();
+for(let i=0;i<365;i++){
+let ds=d.toISOString().slice(0,10);
+if(days.includes(ds)){streak++;d.setDate(d.getDate()-1);}
+else if(i===0){d.setDate(d.getDate()-1);}
+else break;
+}
+return streak;
+}
+function bandScore(correct,total){
+if(!total)return 0;
+let raw=correct/total*9;
+return Math.round(raw*2)/2;
+}
+function weekDayStr(){
+const days=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
+return days[new Date().getDay()];
+}
+function dateStr(){
+let d=new Date();
+return `${d.getMonth()+1}月${d.getDate()}日`;
+}
+
+// ===== 1. renderHome - 学习仪表盘 =====
+renderers.home=function(){
+const t=today();
+const dayOfYear=Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/86400000);
+const dailyWord=DAILY_WORDS[dayOfYear%DAILY_WORDS.length];
+const streak=getStreak();
+const skills=[
+{key:'listening',label:'听力',color:'var(--c-listening)',icon:'headphones'},
+{key:'reading',label:'阅读',color:'var(--c-reading)',icon:'book-open'},
+{key:'writing',label:'写作',color:'var(--c-writing)',icon:'pen-tool'},
+{key:'speaking',label:'口语',color:'var(--c-speaking)',icon:'mic'}
+];
+const tips=["每天坚持练习，积少成多！","听力多练精听，提升最快。","阅读要限时训练，模拟考试节奏。","写作多积累高级词汇和句型。","口语录音回听是最好的提升方式。","词汇是所有科目的基础。","错题复盘比盲目刷题更重要。"];
+const dailyTip=tips[dayOfYear%tips.length];
+return `
+<div style="padding:16px 0 4px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+    <div>
+      <div style="font-size:22px;font-weight:700;color:var(--ink);">加油！${dateStr()} ${weekDayStr()}</div>
+      <div style="font-size:13px;color:var(--ink-2);margin-top:2px;">${dailyTip}</div>
+    </div>
+    <div style="width:44px;height:44px;border-radius:50%;background:var(--brand-soft);display:flex;align-items:center;justify-content:center;">
+      <i data-lucide="sparkles" style="width:22px;height:22px;color:var(--brand);"></i>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background:linear-gradient(135deg,var(--brand) 0%,#9B7FFF 100%);color:#fff;border:none;">
+  <div style="font-size:15px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px;">
+    <i data-lucide="calendar-check" style="width:18px;height:18px;"></i> 今日学习概览
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    ${skills.map(s=>{let p=taskProgress(t,s.key);return `
+    <div style="background:rgba(255,255,255,.15);border-radius:var(--r-md);padding:12px;">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+        <i data-lucide="${s.icon}" style="width:14px;height:14px;"></i>
+        <span style="font-size:13px;font-weight:500;">${s.label}</span>
+      </div>
+      <div style="height:6px;background:rgba(255,255,255,.2);border-radius:var(--r-pill);overflow:hidden;margin-bottom:6px;">
+        <div style="height:100%;width:${p}%;background:#fff;border-radius:var(--r-pill);transition:width .4s;"></div>
+      </div>
+      <div style="font-size:12px;opacity:.9;">${p}% 完成</div>
+    </div>`}).join('')}
+  </div>
+</div>
+
+<div class="section-title">学习模块</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+  ${[
+{dom:'module-listening',key:'listening',label:'听力',icon:'headphones',color:'var(--c-listening)'},
+{dom:'module-reading',key:'reading',label:'阅读',icon:'book-open',color:'var(--c-reading)'},
+{dom:'module-writing',key:'writing',label:'写作',icon:'pen-tool',color:'var(--c-writing)'},
+{dom:'module-speaking',key:'speaking',label:'口语',icon:'mic',color:'var(--c-speaking)'},
+{dom:'module-vocab',key:'vocab',label:'词汇',icon:'layers',color:'var(--c-vocab)'},
+{dom:'module-progress',key:'progress',label:'进度',icon:'trending-up',color:'var(--c-progress)'}
+  ].map(m=>{let count=m.key==='vocab'?(LS('vocab_learned')||[]).length:m.key==='progress'?'查看':getTasks(t,m.key).filter(x=>!x.done).length;return `
+  <div class="module-card" data-dom-id="${m.dom}" onclick="switchModule('${m.key}')">
+    <div style="width:40px;height:40px;border-radius:50%;background:${m.color}1A;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;">
+      <i data-lucide="${m.icon}" style="width:20px;height:20px;color:${m.color};"></i>
+    </div>
+    <div style="font-size:14px;font-weight:600;color:var(--ink);">${m.label}</div>
+    <div style="font-size:11px;color:var(--ink-2);margin-top:2px;">${typeof count==='number'?count+' 项待完成':count}</div>
+  </div>`}).join('')}
+</div>
+
+<div class="card" style="margin-top:14px;">
+  <div class="card-title"><i data-lucide="book-marked"></i> 每日雅思词汇</div>
+  <div style="background:var(--brand-soft);border-radius:var(--r-md);padding:16px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+      <span style="font-size:20px;font-weight:700;color:var(--brand);">${dailyWord.word}</span>
+      <span style="font-size:12px;color:var(--ink-2);font-family:var(--font-serif);">${dailyWord.phonetic}</span>
+    </div>
+    <div style="font-size:14px;color:var(--ink);margin-bottom:8px;">${dailyWord.meaning}</div>
+    <div style="font-size:13px;color:var(--ink-2);font-style:italic;line-height:1.5;">${dailyWord.example}</div>
+  </div>
+</div>
+
+<div class="card" style="background:linear-gradient(135deg,#FFE0B5 0%,#FFD09B 100%);border:none;">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div style="font-size:36px;">🔥</div>
+    <div>
+      <div style="font-size:24px;font-weight:700;color:var(--ink);">${streak} 天</div>
+      <div style="font-size:13px;color:var(--ink-2);">连续学习打卡，继续保持！</div>
+    </div>
+  </div>
+</div>
+`;
+};
+
+// ===== 2. renderListening - 听力训练 =====
+let listeningTipIdx=0;
+renderers.listening=function(){
+const t=today();
+const p=taskProgress(t,'listening');
+const tasks=getTasks(t,'listening');
+const records=LS('listening_records')||[];
+return `
+<div style="padding:16px 0 4px;">
+  <div style="font-size:22px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;">
+    <span style="width:32px;height:32px;border-radius:50%;background:var(--c-listening)1A;display:inline-flex;align-items:center;justify-content:center;">
+      <i data-lucide="headphones" style="width:18px;height:18px;color:var(--c-listening);"></i>
+    </span>
+    听力训练
+  </div>
+</div>
+
+<div style="margin-bottom:12px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-bottom:6px;">
+    <span>今日任务完成度</span><span>${p}%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" style="width:${p}%;background:var(--c-listening);"></div></div>
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="check-square"></i> 今日听力任务</div>
+  <div id="listening-tasks">
+  ${tasks.map(task=>`
+    <div class="task-item ${task.done?'done':''}">
+      <div class="task-check ${task.done?'done':''}" onclick="toggleTask('${t}','listening','${task.id}')">
+        <i data-lucide="check"></i>
+      </div>
+      <span class="task-text">${task.text}</span>
+      ${task.custom?`<span class="task-del" onclick="delTask('${t}','listening','${task.id}')"><i data-lucide="x"></i></span>`:''}
+    </div>
+  `).join('')}
+  </div>
+  <div style="display:flex;gap:8px;margin-top:12px;">
+    <input type="text" id="listening-new-task" class="input-field" placeholder="添加自定义任务..." style="flex:1;">
+    <button class="btn btn-sm btn-primary" onclick="addTask('${t}','listening',document.getElementById('listening-new-task').value);document.getElementById('listening-new-task').value='';">添加</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="clipboard-list"></i> 听力练习记录</div>
+  <div style="margin-bottom:14px;">
+    <div class="form-row">
+      <div><label class="input-label">测试名称</label><input type="text" id="lsn-name" class="input-field" placeholder="如：剑15 Test1"></div>
+    </div>
+    <div class="form-row">
+      <div><label class="input-label">正确题数</label><input type="number" id="lsn-correct" class="input-field" placeholder="0"></div>
+      <div><label class="input-label">总题数</label><input type="number" id="lsn-total" class="input-field" placeholder="40" value="40"></div>
+      <div><label class="input-label">用时(分)</label><input type="number" id="lsn-minutes" class="input-field" placeholder="30"></div>
+    </div>
+    <button class="btn btn-primary btn-block btn-sm" onclick="addListeningRecord()">保存记录</button>
+  </div>
+  ${records.length?records.slice().reverse().map(r=>{let band=bandScore(r.correct,r.total);let acc=Math.round(r.correct/r.total*100);return `
+  <div class="record-item">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:14px;font-weight:600;color:var(--ink);">${r.name}</div>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">${r.date} · 用时${r.minutes}分钟</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:20px;font-weight:700;color:var(--c-listening);">${band}</div>
+        <div style="font-size:11px;color:var(--ink-2);">${r.correct}/${r.total} · ${acc}%</div>
+      </div>
+    </div>
+  </div>`}).join(''):'<div class="empty-state"><i data-lucide="inbox"></i><div>暂无练习记录</div></div>'}
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="lightbulb"></i> 听力技巧提示</div>
+  <div class="tip-card" onclick="listeningTipIdx=(listeningTipIdx+1)%${LISTENING_TIPS.length};route();">
+    <div style="display:flex;align-items:flex-start;gap:10px;">
+      <span style="background:var(--brand);color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">${listeningTipIdx+1}</span>
+      <div>
+        <div style="font-size:14px;color:var(--ink);line-height:1.6;">${LISTENING_TIPS[listeningTipIdx]}</div>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:8px;">点击查看下一条 (${listeningTipIdx+1}/${LISTENING_TIPS.length})</div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+};
+function addListeningRecord(){
+const name=document.getElementById('lsn-name').value.trim();
+const correct=parseInt(document.getElementById('lsn-correct').value)||0;
+const total=parseInt(document.getElementById('lsn-total').value)||40;
+const minutes=parseInt(document.getElementById('lsn-minutes').value)||0;
+if(!name){alert('请输入测试名称');return;}
+let records=LS('listening_records')||[];
+records.push({id:uid(),name,correct,total,minutes,date:today()});
+setLS('listening_records',records);
+route();
+}
+
+// ===== 3. renderReading - 阅读训练 =====
+let readingTipIdx=0;
+renderers.reading=function(){
+const t=today();
+const p=taskProgress(t,'reading');
+const tasks=getTasks(t,'reading');
+const records=LS('reading_records')||[];
+const types=["填空","判断","选择","匹配","标题"];
+return `
+<div style="padding:16px 0 4px;">
+  <div style="font-size:22px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;">
+    <span style="width:32px;height:32px;border-radius:50%;background:var(--c-reading)1A;display:inline-flex;align-items:center;justify-content:center;">
+      <i data-lucide="book-open" style="width:18px;height:18px;color:var(--c-reading);"></i>
+    </span>
+    阅读训练
+  </div>
+</div>
+
+<div style="margin-bottom:12px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-bottom:6px;">
+    <span>今日任务完成度</span><span>${p}%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" style="width:${p}%;background:var(--c-reading);"></div></div>
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="check-square"></i> 今日阅读任务</div>
+  <div id="reading-tasks">
+  ${tasks.map(task=>`
+    <div class="task-item ${task.done?'done':''}">
+      <div class="task-check ${task.done?'done':''}" onclick="toggleTask('${t}','reading','${task.id}')">
+        <i data-lucide="check"></i>
+      </div>
+      <span class="task-text">${task.text}</span>
+      ${task.custom?`<span class="task-del" onclick="delTask('${t}','reading','${task.id}')"><i data-lucide="x"></i></span>`:''}
+    </div>
+  `).join('')}
+  </div>
+  <div style="display:flex;gap:8px;margin-top:12px;">
+    <input type="text" id="reading-new-task" class="input-field" placeholder="添加自定义任务..." style="flex:1;">
+    <button class="btn btn-sm btn-primary" onclick="addTask('${t}','reading',document.getElementById('reading-new-task').value);document.getElementById('reading-new-task').value='';">添加</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="clipboard-list"></i> 阅读练习记录</div>
+  <div style="margin-bottom:14px;">
+    <div class="form-row">
+      <div>
+        <label class="input-label">文章类型</label>
+        <select id="rd-type" class="input-field">
+          ${types.map(tp=>`<option value="${tp}">${tp}</option>`).join('')}
+        </select>
+      </div>
+      <div><label class="input-label">用时(分)</label><input type="number" id="rd-minutes" class="input-field" placeholder="20"></div>
+    </div>
+    <div class="form-row">
+      <div><label class="input-label">正确题数</label><input type="number" id="rd-correct" class="input-field" placeholder="0"></div>
+      <div><label class="input-label">总题数</label><input type="number" id="rd-total" class="input-field" placeholder="40" value="40"></div>
+    </div>
+    <button class="btn btn-primary btn-block btn-sm" onclick="addReadingRecord()">保存记录</button>
+  </div>
+  ${records.length?records.slice().reverse().map(r=>{let band=bandScore(r.correct,r.total);let acc=Math.round(r.correct/r.total*100);return `
+  <div class="record-item">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:14px;font-weight:600;color:var(--ink);">${r.type}题 · ${r.minutes}分钟</div>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">${r.date}</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:20px;font-weight:700;color:var(--c-reading);">${band}</div>
+        <div style="font-size:11px;color:var(--ink-2);">${r.correct}/${r.total} · ${acc}%</div>
+      </div>
+    </div>
+  </div>`}).join(''):'<div class="empty-state"><i data-lucide="inbox"></i><div>暂无练习记录</div></div>'}
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="lightbulb"></i> 阅读技巧</div>
+  <div class="tip-card" onclick="readingTipIdx=(readingTipIdx+1)%${READING_TIPS.length};route();">
+    <div style="display:flex;align-items:flex-start;gap:10px;">
+      <span style="background:var(--c-reading);color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">${readingTipIdx+1}</span>
+      <div>
+        <div style="font-size:14px;color:var(--ink);line-height:1.6;">${READING_TIPS[readingTipIdx]}</div>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:8px;">点击查看下一条 (${readingTipIdx+1}/${READING_TIPS.length})</div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+};
+function addReadingRecord(){
+const type=document.getElementById('rd-type').value;
+const correct=parseInt(document.getElementById('rd-correct').value)||0;
+const total=parseInt(document.getElementById('rd-total').value)||40;
+const minutes=parseInt(document.getElementById('rd-minutes').value)||0;
+let records=LS('reading_records')||[];
+records.push({id:uid(),type,correct,total,minutes,date:today()});
+setLS('reading_records',records);
+route();
+}
+
+// ===== 4. renderWriting - 写作训练 =====
+let writingTipIdx=0;
+renderers.writing=function(){
+const t=today();
+const p=taskProgress(t,'writing');
+const tasks=getTasks(t,'writing');
+const records=LS('writing_records')||[];
+return `
+<div style="padding:16px 0 4px;">
+  <div style="font-size:22px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;">
+    <span style="width:32px;height:32px;border-radius:50%;background:var(--c-writing)1A;display:inline-flex;align-items:center;justify-content:center;">
+      <i data-lucide="pen-tool" style="width:18px;height:18px;color:var(--c-writing);"></i>
+    </span>
+    写作训练
+  </div>
+</div>
+
+<div style="margin-bottom:12px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-bottom:6px;">
+    <span>今日任务完成度</span><span>${p}%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" style="width:${p}%;background:var(--c-writing);"></div></div>
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="check-square"></i> 今日写作任务</div>
+  <div id="writing-tasks">
+  ${tasks.map(task=>`
+    <div class="task-item ${task.done?'done':''}">
+      <div class="task-check ${task.done?'done':''}" onclick="toggleTask('${t}','writing','${task.id}')">
+        <i data-lucide="check"></i>
+      </div>
+      <span class="task-text">${task.text}</span>
+      ${task.custom?`<span class="task-del" onclick="delTask('${t}','writing','${task.id}')"><i data-lucide="x"></i></span>`:''}
+    </div>
+  `).join('')}
+  </div>
+  <div style="display:flex;gap:8px;margin-top:12px;">
+    <input type="text" id="writing-new-task" class="input-field" placeholder="添加自定义任务..." style="flex:1;">
+    <button class="btn btn-sm btn-primary" onclick="addTask('${t}','writing',document.getElementById('writing-new-task').value);document.getElementById('writing-new-task').value='';">添加</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="clipboard-list"></i> 写作练习记录</div>
+  <div style="margin-bottom:14px;">
+    <div class="form-row">
+      <div>
+        <label class="input-label">类型</label>
+        <select id="wr-type" class="input-field">
+          <option value="Task1">Task 1</option>
+          <option value="Task2">Task 2</option>
+        </select>
+      </div>
+      <div><label class="input-label">用时(分)</label><input type="number" id="wr-minutes" class="input-field" placeholder="40"></div>
+    </div>
+    <div class="form-row">
+      <div><label class="input-label">题目</label><input type="text" id="wr-topic" class="input-field" placeholder="写作题目"></div>
+    </div>
+    <div class="form-row">
+      <div><label class="input-label">字数</label><input type="number" id="wr-words" class="input-field" placeholder="250"></div>
+      <div><label class="input-label">自评分数(1-9)</label><input type="number" id="wr-score" class="input-field" placeholder="6.5" step="0.5" min="1" max="9"></div>
+    </div>
+    <button class="btn btn-primary btn-block btn-sm" onclick="addWritingRecord()">保存记录</button>
+  </div>
+  ${records.length?records.slice().reverse().map(r=>`
+  <div class="record-item">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:600;color:var(--ink);">${r.type} · ${r.words}词</div>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">${r.topic}</div>
+        <div style="font-size:12px;color:var(--ink-2);">${r.date} · ${r.minutes}分钟</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:20px;font-weight:700;color:var(--c-writing);">${r.score}</div>
+        <div style="font-size:11px;color:var(--ink-2);">自评分</div>
+      </div>
+    </div>
+  </div>`).join(''):'<div class="empty-state"><i data-lucide="inbox"></i><div>暂无练习记录</div></div>'}
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="layout-template"></i> 写作模板库</div>
+  <div style="margin-bottom:16px;">
+    <div style="font-size:14px;font-weight:600;color:var(--c-writing);margin-bottom:8px;">${WRITING_TEMPLATES.task1.title}</div>
+    ${WRITING_TEMPLATES.task1.sections.map(s=>`
+    <div style="background:var(--surface-2);border-radius:var(--r-sm);padding:10px 12px;margin-bottom:8px;">
+      <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px;">${s.name}</div>
+      <div style="font-size:12px;color:var(--ink-2);line-height:1.5;font-style:italic;">${s.template}</div>
+    </div>`).join('')}
+  </div>
+  <div>
+    <div style="font-size:14px;font-weight:600;color:var(--c-writing);margin-bottom:8px;">${WRITING_TEMPLATES.task2.title}</div>
+    ${WRITING_TEMPLATES.task2.sections.map(s=>`
+    <div style="background:var(--surface-2);border-radius:var(--r-sm);padding:10px 12px;margin-bottom:8px;">
+      <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px;">${s.name}</div>
+      <div style="font-size:12px;color:var(--ink-2);line-height:1.5;font-style:italic;">${s.template}</div>
+    </div>`).join('')}
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="link"></i> 高分连接词参考</div>
+  ${Object.entries(TRANSITION_WORDS).map(([cat,words])=>`
+  <div style="margin-bottom:12px;">
+    <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px;">${cat}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      ${words.map(w=>`<span class="chip" style="background:var(--brand-soft);color:var(--brand);">${w}</span>`).join('')}
+    </div>
+  </div>`).join('')}
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="lightbulb"></i> 写作技巧</div>
+  <div class="tip-card" onclick="writingTipIdx=(writingTipIdx+1)%${WRITING_TIPS.length};route();">
+    <div style="display:flex;align-items:flex-start;gap:10px;">
+      <span style="background:var(--c-writing);color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">${writingTipIdx+1}</span>
+      <div>
+        <div style="font-size:14px;color:var(--ink);line-height:1.6;">${WRITING_TIPS[writingTipIdx]}</div>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:8px;">点击查看下一条 (${writingTipIdx+1}/${WRITING_TIPS.length})</div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+};
+function addWritingRecord(){
+const type=document.getElementById('wr-type').value;
+const topic=document.getElementById('wr-topic').value.trim()||'未填写';
+const words=parseInt(document.getElementById('wr-words').value)||0;
+const minutes=parseInt(document.getElementById('wr-minutes').value)||0;
+const score=parseFloat(document.getElementById('wr-score').value)||0;
+let records=LS('writing_records')||[];
+records.push({id:uid(),type,topic,words,minutes,score,date:today()});
+setLS('writing_records',records);
+route();
+}
+
+// ===== 5. renderSpeaking - 口语训练 =====
+let speakingTipIdx=0;
+let speakingTopicPart='part1';
+let speakingTopicIdx=0;
+let recordingTimer=0;
+let recordingInterval=null;
+let isRecording=false;
+renderers.speaking=function(){
+const t=today();
+const p=taskProgress(t,'speaking');
+const tasks=getTasks(t,'speaking');
+const records=LS('speaking_records')||[];
+const practiced=LS('speaking_practiced')||[];
+return `
+<div style="padding:16px 0 4px;">
+  <div style="font-size:22px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;">
+    <span style="width:32px;height:32px;border-radius:50%;background:var(--c-speaking)1A;display:inline-flex;align-items:center;justify-content:center;">
+      <i data-lucide="mic" style="width:18px;height:18px;color:var(--c-speaking);"></i>
+    </span>
+    口语训练
+  </div>
+</div>
+
+<div style="margin-bottom:12px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-bottom:6px;">
+    <span>今日任务完成度</span><span>${p}%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" style="width:${p}%;background:var(--c-speaking);"></div></div>
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="check-square"></i> 今日口语任务</div>
+  <div id="speaking-tasks">
+  ${tasks.map(task=>`
+    <div class="task-item ${task.done?'done':''}">
+      <div class="task-check ${task.done?'done':''}" onclick="toggleTask('${t}','speaking','${task.id}')">
+        <i data-lucide="check"></i>
+      </div>
+      <span class="task-text">${task.text}</span>
+      ${task.custom?`<span class="task-del" onclick="delTask('${t}','speaking','${task.id}')"><i data-lucide="x"></i></span>`:''}
+    </div>
+  `).join('')}
+  </div>
+  <div style="display:flex;gap:8px;margin-top:12px;">
+    <input type="text" id="speaking-new-task" class="input-field" placeholder="添加自定义任务..." style="flex:1;">
+    <button class="btn btn-sm btn-primary" onclick="addTask('${t}','speaking',document.getElementById('speaking-new-task').value);document.getElementById('speaking-new-task').value='';">添加</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="message-circle"></i> 口语话题练习</div>
+  <div style="display:flex;gap:6px;margin-bottom:14px;">
+    <button class="chip ${speakingTopicPart==='part1'?'':'opacity:0.5;'}" style="background:${speakingTopicPart==='part1'?'var(--brand-soft)':'var(--surface-2)'};color:${speakingTopicPart==='part1'?'var(--brand)':'var(--ink-2)'};cursor:pointer;border:none;font-family:var(--font-sans);" onclick="speakingTopicPart='part1';speakingTopicIdx=0;route();">Part 1</button>
+    <button class="chip ${speakingTopicPart==='part2'?'':'opacity:0.5;'}" style="background:${speakingTopicPart==='part2'?'var(--brand-soft)':'var(--surface-2)'};color:${speakingTopicPart==='part2'?'var(--brand)':'var(--ink-2)'};cursor:pointer;border:none;font-family:var(--font-sans);" onclick="speakingTopicPart='part2';speakingTopicIdx=0;route();">Part 2</button>
+    <button class="chip ${speakingTopicPart==='part3'?'':'opacity:0.5;'}" style="background:${speakingTopicPart==='part3'?'var(--brand-soft)':'var(--surface-2)'};color:${speakingTopicPart==='part3'?'var(--brand)':'var(--ink-2)'};cursor:pointer;border:none;font-family:var(--font-sans);" onclick="speakingTopicPart='part3';speakingTopicIdx=0;route();">Part 3</button>
+  </div>
+  ${speakingTopicPart==='part1'?SPEAKING_TOPICS.part1.map((tp,i)=>{
+    const tpKey='p1_'+tp.topic;
+    const isDone=practiced.includes(tpKey);
+    return `
+    <div style="background:var(--surface-2);border-radius:var(--r-md);padding:14px;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:14px;font-weight:600;color:var(--ink);">${tp.topic}</span>
+        <span class="badge" style="background:${isDone?'var(--state-success)':'var(--surface)'};color:${isDone?'#006B53':'var(--ink-2)'};border:1px solid var(--line);">${isDone?'已练习':'未练习'}</span>
+      </div>
+      ${tp.questions.map(q=>`<div style="font-size:13px;color:var(--ink-2);padding:3px 0;line-height:1.5;">• ${q}</div>`).join('')}
+      <button class="btn btn-sm ${isDone?'btn-outline':'btn-primary'}" style="margin-top:8px;" onclick="toggleSpeakingPractice('${tpKey}')">${isDone?'取消标记':'标记为已练习'}</button>
+    </div>`;
+  }).join(''):''}
+  ${speakingTopicPart==='part2'?SPEAKING_TOPICS.part2.map((card,i)=>{
+    const tpKey='p2_'+i;
+    const isDone=practiced.includes(tpKey);
+    return `
+    <div style="background:var(--surface-2);border-radius:var(--r-md);padding:14px;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:13px;font-weight:600;color:var(--ink);">话题卡 ${i+1}</span>
+        <span class="badge" style="background:${isDone?'var(--state-success)':'var(--surface)'};color:${isDone?'#006B53':'var(--ink-2)'};border:1px solid var(--line);">${isDone?'已练习':'未练习'}</span>
+      </div>
+      <div style="font-size:13px;color:var(--ink-2);line-height:1.6;">${card}</div>
+      <button class="btn btn-sm ${isDone?'btn-outline':'btn-primary'}" style="margin-top:8px;" onclick="toggleSpeakingPractice('${tpKey}')">${isDone?'取消标记':'标记为已练习'}</button>
+    </div>`;
+  }).join(''):''}
+  ${speakingTopicPart==='part3'?SPEAKING_TOPICS.part3.map((q,i)=>{
+    const tpKey='p3_'+i;
+    const isDone=practiced.includes(tpKey);
+    return `
+    <div style="background:var(--surface-2);border-radius:var(--r-md);padding:14px;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:13px;font-weight:600;color:var(--ink);">问题 ${i+1}</span>
+        <span class="badge" style="background:${isDone?'var(--state-success)':'var(--surface)'};color:${isDone?'#006B53':'var(--ink-2)'};border:1px solid var(--line);">${isDone?'已练习':'未练习'}</span>
+      </div>
+      <div style="font-size:13px;color:var(--ink-2);line-height:1.6;">${q}</div>
+      <button class="btn btn-sm ${isDone?'btn-outline':'btn-primary'}" style="margin-top:8px;" onclick="toggleSpeakingPractice('${tpKey}')">${isDone?'取消标记':'标记为已练习'}</button>
+    </div>`;
+  }).join(''):''}
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="circle"></i> 口语录音练习</div>
+  <div style="text-align:center;padding:10px 0;">
+    <div id="rec-display" style="margin-bottom:16px;">
+      <div style="font-size:32px;font-weight:700;color:var(--c-speaking);font-variant-numeric:tabular-nums;" id="rec-timer">00:00</div>
+      <div style="font-size:12px;color:var(--ink-2);margin-top:4px;">${isRecording?'录音中...':'准备录音'}</div>
+    </div>
+    <div id="rec-wave" style="height:40px;display:flex;align-items:center;justify-content:center;gap:2px;margin-bottom:16px;">
+      ${isRecording?Array.from({length:20}).map(()=>`<span class="wave-bar" style="animation-delay:${Math.random()}s;"></span>`).join(''):'<i data-lucide="audio-lines" style="width:32px;height:32px;color:var(--ink-3);"></i>'}
+    </div>
+    <button class="btn ${isRecording?'btn-outline':'btn-primary'}" style="background:${isRecording?'var(--state-error)':'var(--c-speaking)'};color:#fff;border:none;" onclick="toggleRecording()">
+      <i data-lucide="${isRecording?'square':'mic'}" style="width:16px;height:16px;"></i>
+      ${isRecording?'停止录音':'开始录音'}
+    </button>
+  </div>
+  ${records.length?`
+  <div style="border-top:1px solid var(--line);padding-top:12px;margin-top:8px;">
+    <div style="font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:8px;">录音记录</div>
+    ${records.slice().reverse().map(r=>`
+    <div class="record-item">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:14px;font-weight:600;color:var(--ink);">${r.topic}</div>
+          <div style="font-size:12px;color:var(--ink-2);">${r.date} · ${Math.floor(r.duration/60)}分${r.duration%60}秒</div>
+        </div>
+        <span class="chip" style="background:var(--c-speaking)1A;color:var(--c-speaking);">Part ${r.part}</span>
+      </div>
+    </div>`).join('')}
+  </div>`:''}
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="lightbulb"></i> 口语技巧</div>
+  <div class="tip-card" onclick="speakingTipIdx=(speakingTipIdx+1)%${SPEAKING_TIPS.length};route();">
+    <div style="display:flex;align-items:flex-start;gap:10px;">
+      <span style="background:var(--c-speaking);color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">${speakingTipIdx+1}</span>
+      <div>
+        <div style="font-size:14px;color:var(--ink);line-height:1.6;">${SPEAKING_TIPS[speakingTipIdx]}</div>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:8px;">点击查看下一条 (${speakingTipIdx+1}/${SPEAKING_TIPS.length})</div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+};
+function toggleSpeakingPractice(key){
+let practiced=LS('speaking_practiced')||[];
+if(practiced.includes(key))practiced=practiced.filter(k=>k!==key);
+else practiced.push(key);
+setLS('speaking_practiced',practiced);
+route();
+}
+function toggleRecording(){
+if(isRecording){
+isRecording=false;
+clearInterval(recordingInterval);
+const sec=recordingTimer;
+if(sec>0){
+let records=LS('speaking_records')||[];
+records.push({id:uid(),topic:'自由练习',part:'1',duration:sec,date:today()});
+setLS('speaking_records',records);
+markStudyDay(today());
+}
+recordingTimer=0;
+}else{
+isRecording=true;
+recordingTimer=0;
+recordingInterval=setInterval(()=>{
+recordingTimer++;
+const el=document.getElementById('rec-timer');
+if(el){
+const m=String(Math.floor(recordingTimer/60)).padStart(2,'0');
+const s=String(recordingTimer%60).padStart(2,'0');
+el.textContent=m+':'+s;
+}
+},1000);
+}
+route();
+}
+afterRender.speaking=function(){
+if(isRecording){
+const el=document.getElementById('rec-timer');
+if(el){
+const m=String(Math.floor(recordingTimer/60)).padStart(2,'0');
+const s=String(recordingTimer%60).padStart(2,'0');
+el.textContent=m+':'+s;
+}
+}
+};
+
+// ===== 6. renderVocab - 词汇积累 =====
+let vocabIdx=0;
+let vocabFlipped=false;
+let quizState=null;
+renderers.vocab=function(){
+const t=today();
+const target=LS('vocab_target')||20;
+const learned=LS('vocab_learned')||[];
+const custom=LS('vocab_custom')||[];
+const todayLearned=learned.length;
+const p=Math.min(100,Math.round(todayLearned/target*100));
+const word=VOCAB[vocabIdx%VOCAB.length];
+const isLearned=learned.includes(word.word);
+return `
+<div style="padding:16px 0 4px;">
+  <div style="font-size:22px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;">
+    <span style="width:32px;height:32px;border-radius:50%;background:var(--c-vocab)1A;display:inline-flex;align-items:center;justify-content:center;">
+      <i data-lucide="layers" style="width:18px;height:18px;color:var(--c-vocab);"></i>
+    </span>
+    词汇积累
+  </div>
+</div>
+
+<div style="margin-bottom:12px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-bottom:6px;">
+    <span>今日词汇目标</span><span>${todayLearned}/${target}</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" style="width:${p}%;background:var(--c-vocab);"></div></div>
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="target"></i> 今日词汇目标</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;">
+    <div>
+      <div style="font-size:28px;font-weight:700;color:var(--c-vocab);">${todayLearned}<span style="font-size:16px;color:var(--ink-2);"> / ${target}</span></div>
+      <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">已掌握单词数</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button class="btn btn-sm btn-outline" onclick="changeVocabTarget(-5)">-5</button>
+      <span style="font-size:14px;font-weight:600;color:var(--ink);min-width:30px;text-align:center;">${target}</span>
+      <button class="btn btn-sm btn-outline" onclick="changeVocabTarget(5)">+5</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="book-open"></i> 词汇学习 (${vocabIdx%VOCAB.length+1}/${VOCAB.length})</div>
+  <div class="flip-card ${vocabFlipped?'flipped':''}" onclick="vocabFlipToggle()" style="margin-bottom:14px;">
+    <div class="flip-inner">
+      <div class="flip-front">
+        <div style="font-size:28px;font-weight:700;color:var(--ink);">${word.word}</div>
+        <div style="font-size:14px;color:var(--ink-2);margin-top:6px;font-family:var(--font-serif);">${word.phonetic}</div>
+        <div style="font-size:12px;color:var(--brand);margin-top:8px;">${word.pos}</div>
+        ${isLearned?'<div class="badge" style="background:var(--state-success);color:#006B53;margin-top:10px;">已掌握</div>':'<div style="font-size:12px;color:var(--ink-3);margin-top:10px;">点击翻转查看释义</div>'}
+      </div>
+      <div class="flip-back">
+        <div style="font-size:18px;font-weight:600;color:var(--brand);">${word.meaning}</div>
+        <div style="font-size:13px;color:var(--ink);margin-top:10px;font-style:italic;line-height:1.5;text-align:center;">${word.example}</div>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:10px;">点击翻回</div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;">
+    <button class="btn btn-sm ${isLearned?'btn-outline':'btn-primary'}" style="flex:1;background:${isLearned?'':'var(--c-vocab)'};border-color:var(--c-vocab);" onclick="markVocabLearned('${word.word}')">
+      <i data-lucide="${isLearned?'check-check':'check'}" style="width:14px;height:14px;"></i>
+      ${isLearned?'已掌握':'标记已掌握'}
+    </button>
+    <button class="btn btn-sm btn-outline" style="flex:1;border-color:var(--c-vocab);color:var(--c-vocab);" onclick="nextVocab()">
+      下一个
+      <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+    </button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="notebook-pen"></i> 生词本</div>
+  <div style="margin-bottom:14px;">
+    <div class="form-row" style="margin-bottom:8px;">
+      <div><input type="text" id="vc-word" class="input-field" placeholder="单词"></div>
+      <div><input type="text" id="vc-meaning" class="input-field" placeholder="释义"></div>
+    </div>
+    <input type="text" id="vc-example" class="input-field" placeholder="例句（可选）" style="margin-bottom:8px;">
+    <button class="btn btn-primary btn-block btn-sm" onclick="addCustomWord()">添加生词</button>
+  </div>
+  ${custom.length?custom.slice().reverse().map(c=>`
+  <div class="record-item">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:600;color:var(--ink);">${c.word} <span style="font-size:12px;color:var(--ink-2);font-weight:400;">${c.meaning}</span></div>
+        ${c.example?`<div style="font-size:12px;color:var(--ink-2);margin-top:4px;font-style:italic;">${c.example}</div>`:''}
+      </div>
+      <span class="task-del" onclick="delCustomWord('${c.id}')"><i data-lucide="trash-2"></i></span>
+    </div>
+  </div>`).join(''):'<div class="empty-state"><i data-lucide="inbox"></i><div>暂无生词</div></div>'}
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="help-circle"></i> 词汇测试</div>
+  ${quizState?renderQuiz():`
+  <div style="text-align:center;padding:10px 0;">
+    <div style="font-size:14px;color:var(--ink-2);margin-bottom:12px;">测试你对已学单词的掌握程度</div>
+    <button class="btn btn-primary btn-block" onclick="startQuiz()">开始测试</button>
+  </div>`}
+</div>
+`;
+};
+function renderQuiz(){
+const q=quizState;
+if(q.finished){
+const pct=Math.round(q.score/q.total*100);
+return `
+<div style="text-align:center;padding:10px 0;">
+  <div style="width:64px;height:64px;border-radius:50%;background:${pct>=60?'var(--state-success)':'var(--state-warning)'};display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+    <i data-lucide="${pct>=60?'award':'rotate-ccw'}" style="width:32px;height:32px;color:#fff;"></i>
+  </div>
+  <div style="font-size:20px;font-weight:700;color:var(--ink);">测试完成！</div>
+  <div style="font-size:36px;font-weight:700;color:var(--brand);margin:8px 0;">${q.score}<span style="font-size:18px;color:var(--ink-2);">/${q.total}</span></div>
+  <div style="font-size:13px;color:var(--ink-2);margin-bottom:16px;">正确率 ${pct}%</div>
+  <button class="btn btn-primary btn-block" onclick="startQuiz()">再测一次</button>
+  <button class="btn btn-sm btn-outline btn-block" style="margin-top:8px;" onclick="quizState=null;route();">返回</button>
+</div>
+`;
+}
+return `
+<div style="margin-bottom:14px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-bottom:8px;">
+    <span>第 ${q.idx+1} / ${q.total} 题</span>
+    <span>得分：${q.score}</span>
+  </div>
+  <div style="background:var(--brand-soft);border-radius:var(--r-md);padding:16px;text-align:center;margin-bottom:14px;">
+    <div style="font-size:22px;font-weight:700;color:var(--brand);">${q.current.word}</div>
+    <div style="font-size:12px;color:var(--ink-2);margin-top:4px;font-family:var(--font-serif);">${q.current.phonetic}</div>
+    <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">${q.current.pos}</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    ${q.options.map((opt,i)=>`
+    <div class="quiz-option ${q.answered?(opt===q.current.meaning?'correct':''):(q.selected===i&&opt!==q.current.meaning?'wrong':'')}" onclick="${q.answered?'':'selectQuiz('+i+')'}">
+      ${opt}
+    </div>`).join('')}
+  </div>
+  ${q.answered?`
+  <div style="margin-top:14px;display:flex;gap:8px;">
+    <button class="btn btn-primary btn-block btn-sm" onclick="nextQuiz()">下一题</button>
+  </div>`:''}
+  <button class="btn btn-sm btn-outline btn-block" style="margin-top:8px;" onclick="quizState=null;route();">退出测试</button>
+</div>
+`;
+}
+function vocabFlipToggle(){vocabFlipped=!vocabFlipped;route();}
+function nextVocab(){vocabIdx++;vocabFlipped=false;route();}
+function markVocabLearned(word){
+let learned=LS('vocab_learned')||[];
+if(!learned.includes(word)){learned.push(word);setLS('vocab_learned',learned);markStudyDay(today());}
+route();
+}
+function changeVocabTarget(delta){
+let target=LS('vocab_target')||20;
+target=Math.max(5,Math.min(100,target+delta));
+setLS('vocab_target',target);
+route();
+}
+function addCustomWord(){
+const word=document.getElementById('vc-word').value.trim();
+const meaning=document.getElementById('vc-meaning').value.trim();
+const example=document.getElementById('vc-example').value.trim();
+if(!word||!meaning){alert('请输入单词和释义');return;}
+let custom=LS('vocab_custom')||[];
+custom.push({id:uid(),word,meaning,example});
+setLS('vocab_custom',custom);
+route();
+}
+function delCustomWord(id){
+let custom=LS('vocab_custom')||[];
+custom=custom.filter(c=>c.id!==id);
+setLS('vocab_custom',custom);
+route();
+}
+function startQuiz(){
+const pool=VOCAB.slice().sort(()=>Math.random()-0.5);
+const questions=pool.slice(0,10);
+quizState={questions,idx:0,score:0,total:10,answered:false,selected:-1,current:null,options:[]};
+loadQuizQuestion();
+route();
+}
+function loadQuizQuestion(){
+const q=quizState;
+q.current=q.questions[q.idx];
+const others=VOCAB.filter(w=>w.word!==q.current.word).sort(()=>Math.random()-0.5).slice(0,3);
+q.options=[q.current.meaning,...others.map(w=>w.meaning)].sort(()=>Math.random()-0.5);
+q.answered=false;
+q.selected=-1;
+}
+function selectQuiz(i){
+const q=quizState;
+q.selected=i;
+q.answered=true;
+if(q.options[i]===q.current.meaning)q.score++;
+route();
+}
+function nextQuiz(){
+const q=quizState;
+q.idx++;
+if(q.idx>=q.total){
+quizState.finished=true;
+}else{
+loadQuizQuestion();
+}
+route();
+}
+
+// ===== 7. renderProgress - 学习进度 =====
+renderers.progress=function(){
+const targetBand=LS('target_band')||7.0;
+const studyDays=LS('study_days')||[];
+const lsnRecords=LS('listening_records')||[];
+const rdRecords=LS('reading_records')||[];
+const wrRecords=LS('writing_records')||[];
+const spRecords=LS('speaking_records')||[];
+const vocabLearned=LS('vocab_learned')||[];
+const mockTests=LS('mock_tests')||[];
+// Band score estimates
+let lsnBand=lsnRecords.length?bandScore(lsnRecords[lsnRecords.length-1].correct,lsnRecords[lsnRecords.length-1].total):0;
+let rdBand=rdRecords.length?bandScore(rdRecords[rdRecords.length-1].correct,rdRecords[rdRecords.length-1].total):0;
+let wrBand=wrRecords.length?wrRecords[wrRecords.length-1].score:0;
+let spBand=spRecords.length?6.0:0;
+const overallBand=((lsnBand+rdBand+wrBand+spBand)/4).toFixed(1);
+const skills=[
+{label:'听力',band:lsnBand,color:'var(--c-listening)'},
+{label:'阅读',band:rdBand,color:'var(--c-reading)'},
+{label:'写作',band:wrBand,color:'var(--c-writing)'},
+{label:'口语',band:spBand,color:'var(--c-speaking)'}
+];
+// Weekly chart
+const weekData=[];
+for(let i=6;i>=0;i--){
+const d=new Date();d.setDate(d.getDate()-i);
+const ds=d.toISOString().slice(0,10);
+let tasks=0;
+let allT=LS('tasks')||{};
+if(allT[ds]){Object.keys(allT[ds]).forEach(k=>{tasks+=(allT[ds][k]||[]).filter(t=>t.done).length;});}
+weekData.push({date:ds,day:['日','一','二','三','四','五','六'][d.getDay()],tasks:tasks});
+}
+const maxTasks=Math.max(...weekData.map(w=>w.tasks),1);
+// Weekly completion rates
+const weekSkills=['listening','reading','writing','speaking'];
+const weekLabels={listening:'听力',reading:'阅读',writing:'写作',speaking:'口语'};
+const weekColors={listening:'var(--c-listening)',reading:'var(--c-reading)',writing:'var(--c-writing)',speaking:'var(--c-speaking)'};
+// Heatmap (last 30 days)
+const heatData=[];
+for(let i=29;i>=0;i--){
+const d=new Date();d.setDate(d.getDate()-i);
+const ds=d.toISOString().slice(0,10);
+let tasks=0;
+let allT=LS('tasks')||{};
+if(allT[ds]){Object.keys(allT[ds]).forEach(k=>{tasks+=(allT[ds][k]||[]).filter(t=>t.done).length;});}
+heatData.push({date:ds,tasks:tasks,level:tasks===0?0:tasks<=2?1:tasks<=4?2:tasks<=6?3:4});
+}
+const totalTasks=studyDays.reduce((acc,day)=>{let allT=LS('tasks')||{};if(allT[day]){Object.keys(allT[day]).forEach(k=>{acc+=(allT[day][k]||[]).filter(t=>t.done).length;});}return acc;},0);
+return `
+<div style="padding:16px 0 4px;">
+  <div style="font-size:22px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;">
+    <span style="width:32px;height:32px;border-radius:50%;background:var(--c-progress)1A;display:inline-flex;align-items:center;justify-content:center;">
+      <i data-lucide="trending-up" style="width:18px;height:18px;color:var(--c-progress);"></i>
+    </span>
+    学习进度
+  </div>
+</div>
+
+<div class="card" style="background:linear-gradient(135deg,var(--c-progress) 0%,#00E8E0 100%);color:#fff;border:none;">
+  <div style="font-size:15px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px;">
+    <i data-lucide="gauge" style="width:18px;height:18px;"></i> 总体进度概览
+  </div>
+  <div style="display:flex;justify-content:space-around;margin-bottom:16px;">
+    ${skills.map(s=>{
+const pct=Math.round(s.band/9*100);
+const r=40;
+const circ=2*Math.PI*r;
+const offset=circ-(pct/100*circ);
+return `
+    <div style="text-align:center;">
+      <div style="position:relative;width:80px;height:80px;margin:0 auto 6px;">
+        <svg width="80" height="80" style="transform:rotate(-90deg);">
+          <circle cx="40" cy="40" r="${r}" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="6"/>
+          <circle cx="40" cy="40" r="${r}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" style="transition:stroke-dashoffset .5s;"/>
+        </svg>
+        <div style="position:absolute;top:0;left:0;width:80px;height:80px;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+          <span style="font-size:18px;font-weight:700;">${s.band||'-'}</span>
+        </div>
+      </div>
+      <span style="font-size:12px;opacity:.9;">${s.label}</span>
+    </div>`;
+}).join('')}
+  </div>
+  <div style="background:rgba(255,255,255,.15);border-radius:var(--r-md);padding:14px;display:flex;justify-content:space-between;align-items:center;">
+    <div>
+      <div style="font-size:12px;opacity:.9;">当前预估总分</div>
+      <div style="font-size:28px;font-weight:700;">${overallBand}</div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:12px;opacity:.9;">目标分数</div>
+      <div style="font-size:20px;font-weight:600;display:flex;align-items:center;gap:6px;justify-content:flex-end;">
+        <button onclick="changeTargetBand(-0.5)" style="background:rgba(255,255,255,.2);border:none;color:#fff;width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:14px;">-</button>
+        ${targetBand.toFixed(1)}
+        <button onclick="changeTargetBand(0.5)" style="background:rgba(255,255,255,.2);border:none;color:#fff;width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:14px;">+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="bar-chart-3"></i> 学习统计</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+    <div style="background:var(--surface-2);border-radius:var(--r-md);padding:14px;text-align:center;">
+      <div style="font-size:24px;font-weight:700;color:var(--brand);">${studyDays.length}</div>
+      <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">学习天数</div>
+    </div>
+    <div style="background:var(--surface-2);border-radius:var(--r-md);padding:14px;text-align:center;">
+      <div style="font-size:24px;font-weight:700;color:var(--brand);">${totalTasks}</div>
+      <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">完成任务数</div>
+    </div>
+    <div style="background:var(--surface-2);border-radius:var(--r-md);padding:14px;text-align:center;">
+      <div style="font-size:24px;font-weight:700;color:var(--brand);">${vocabLearned.length}</div>
+      <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">已学单词</div>
+    </div>
+    <div style="background:var(--surface-2);border-radius:var(--r-md);padding:14px;text-align:center;">
+      <div style="font-size:24px;font-weight:700;color:var(--brand);">${lsnRecords.length+rdRecords.length+wrRecords.length}</div>
+      <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">练习次数</div>
+    </div>
+  </div>
+  <div style="font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:10px;">本周学习量</div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;height:100px;gap:6px;">
+    ${weekData.map(w=>`
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+      <div style="font-size:10px;color:var(--ink-2);">${w.tasks||''}</div>
+      <div style="width:100%;background:${w.tasks?'var(--c-progress)':'var(--surface-2)'};border-radius:4px 4px 0 0;height:${Math.max(4,w.tasks/maxTasks*70)}px;transition:height .3s;"></div>
+      <div style="font-size:10px;color:var(--ink-2);">${w.day}</div>
+    </div>`).join('')}
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="check-circle"></i> 各科目完成率（本周）</div>
+  ${weekSkills.map(sk=>{
+let weekDone=0,weekTotal=0;
+for(let i=6;i>=0;i--){
+const d=new Date();d.setDate(d.getDate()-i);
+const ds=d.toISOString().slice(0,10);
+let allT=LS('tasks')||{};
+if(allT[ds]&&allT[ds][sk]){weekTotal+=allT[ds][sk].length;weekDone+=allT[ds][sk].filter(t=>t.done).length;}
+}
+const pct=weekTotal?Math.round(weekDone/weekTotal*100):0;
+return `
+  <div style="margin-bottom:14px;">
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
+      <span style="font-weight:600;color:var(--ink);">${weekLabels[sk]}</span>
+      <span style="color:var(--ink-2);">${weekDone}/${weekTotal} · ${pct}%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${weekColors[sk]};"></div></div>
+  </div>`;
+}).join('')}
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="file-text"></i> 模考成绩趋势</div>
+  <div style="margin-bottom:14px;">
+    <div class="form-row" style="margin-bottom:8px;">
+      <div><label class="input-label">日期</label><input type="date" id="mt-date" class="input-field" value="${today()}"></div>
+    </div>
+    <div class="form-row" style="margin-bottom:8px;">
+      <div><label class="input-label">听力</label><input type="number" id="mt-lsn" class="input-field" step="0.5" min="0" max="9" placeholder="6.5"></div>
+      <div><label class="input-label">阅读</label><input type="number" id="mt-rd" class="input-field" step="0.5" min="0" max="9" placeholder="7.0"></div>
+      <div><label class="input-label">写作</label><input type="number" id="mt-wr" class="input-field" step="0.5" min="0" max="9" placeholder="6.0"></div>
+      <div><label class="input-label">口语</label><input type="number" id="mt-sp" class="input-field" step="0.5" min="0" max="9" placeholder="6.5"></div>
+    </div>
+    <button class="btn btn-primary btn-block btn-sm" onclick="addMockTest()">添加模考</button>
+  </div>
+  ${mockTests.length?mockTests.slice().reverse().map((m,i)=>{
+const prev=i<mockTests.length-1?mockTests[mockTests.length-2-i]:null;
+const trend=prev?(m.overall>prev.overall?'up':m.overall<prev.overall?'down':'flat'):null;
+return `
+  <div class="record-item">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:14px;font-weight:600;color:var(--ink);">${m.date}</div>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">听${m.listening} · 读${m.reading} · 写${m.writing} · 说${m.speaking}</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:22px;font-weight:700;color:var(--c-progress);display:flex;align-items:center;gap:4px;justify-content:flex-end;">
+          ${m.overall}
+          ${trend==='up'?'<span style="color:var(--c-listening);">↑</span>':trend==='down'?'<span style="color:var(--c-writing);">↓</span>':'<span style="color:var(--ink-3);">→</span>'}
+        </div>
+        <div style="font-size:11px;color:var(--ink-2);">总分</div>
+      </div>
+    </div>
+  </div>`}).join(''):'<div class="empty-state"><i data-lucide="inbox"></i><div>暂无模考记录</div></div>'}
+</div>
+
+<div class="card">
+  <div class="card-title"><i data-lucide="calendar"></i> 学习日历热力图</div>
+  <div style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:10px;">
+    ${heatData.map(h=>`<div class="heat-cell heat-${h.level}" title="${h.date}: ${h.tasks}项任务"></div>`).join('')}
+  </div>
+  <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-2);">
+    <span>少</span>
+    <div class="heat-cell heat-0"></div>
+    <div class="heat-cell heat-1"></div>
+    <div class="heat-cell heat-2"></div>
+    <div class="heat-cell heat-3"></div>
+    <div class="heat-cell heat-4"></div>
+    <span>多</span>
+    <span style="margin-left:auto;">最近30天</span>
+  </div>
+</div>
+`;
+};
+function changeTargetBand(delta){
+let band=LS('target_band')||7.0;
+band=Math.max(1,Math.min(9,band+delta));
+setLS('target_band',band);
+route();
+}
+function addMockTest(){
+const date=document.getElementById('mt-date').value||today();
+const listening=parseFloat(document.getElementById('mt-lsn').value)||0;
+const reading=parseFloat(document.getElementById('mt-rd').value)||0;
+const writing=parseFloat(document.getElementById('mt-wr').value)||0;
+const speaking=parseFloat(document.getElementById('mt-sp').value)||0;
+const overall=Math.round((listening+reading+writing+speaking)/4*2)/2;
+let tests=LS('mock_tests')||[];
+tests.push({id:uid(),date,listening,reading,writing,speaking,overall});
+setLS('mock_tests',tests);
+route();
+}
+
+// ===== Init =====
+async function init(){
+await ensureTasksLoaded(today());
+renderSidebar();
+route();
+}
+document.addEventListener('DOMContentLoaded',init);
+
+// ===== Service Worker =====
+if('serviceWorker' in navigator){
+window.addEventListener('load',function(){
+navigator.serviceWorker.register('sw.js').then(function(reg){
+console.log('SW registered:',reg.scope);
+}).catch(function(err){
+console.log('SW registration failed:',err);
+});
+});
+}
+</script>
+</body>
+</html>
